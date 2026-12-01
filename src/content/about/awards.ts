@@ -6,11 +6,17 @@ export type AwardKind = "partner" | "business";
 export type Award = { title: string; issuer: string; kind: AwardKind; image?: Img };
 export type AwardYear = { year: number; awards: Award[] };
 
+/** Official Adobe Platinum Reseller badge (Acestar Drive, Vishal/LOGO; original in legacy/brand/logos). */
+const ADOBE_PLATINUM = { src: "/images/pages/about/awards/adobe-platinum-reseller.webp", width: 1200, height: 487 };
+
 const a = (title: string, issuer: string, kind: AwardKind, legacy: string): Award => ({
   title,
   issuer,
   kind,
-  image: aboutAsset(legacy, `${issuer}: ${title}`),
+  image:
+    legacy === "2026/07/adobe-awards-logo.png"
+      ? { ...ADOBE_PLATINUM, alt: `${issuer}: ${title}` }
+      : aboutAsset(legacy, `${issuer}: ${title}`),
 });
 
 export const awardYears: AwardYear[] = [
