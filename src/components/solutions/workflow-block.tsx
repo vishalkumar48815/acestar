@@ -106,7 +106,26 @@ export function WorkflowBlock({ s, index }: { s: WorkflowSection; index: number 
             {s.partners.map((p) => (
               <li key={p.name} className="flex flex-col rounded-2xl bg-white/60 p-5 dark:bg-white/[0.03]">
                 <div className="flex h-10 items-center">
-                  {p.logo ? (
+                  {p.logo && p.logoDark ? (
+                    <>
+                      <Image
+                        src={p.logo.src}
+                        width={p.logo.width}
+                        height={p.logo.height}
+                        alt={p.logo.alt}
+                        sizes="140px"
+                        className="h-8 w-auto max-w-[8rem] object-contain dark:hidden"
+                      />
+                      <Image
+                        src={p.logoDark.src}
+                        width={p.logoDark.width}
+                        height={p.logoDark.height}
+                        alt={p.logoDark.alt}
+                        sizes="140px"
+                        className="hidden h-8 w-auto max-w-[8rem] object-contain dark:block"
+                      />
+                    </>
+                  ) : p.logo ? (
                     <Image
                       src={p.logo.src}
                       width={p.logo.width}

@@ -25,10 +25,11 @@ const h2 =
 /** Artwork from public/images/pages/techcare. */
 const art = {
   giraffe: {
-    // Lossless WebP of upside-gown-giraffe-img.png, full 969×1622 (served as-is, not resized)
-    src: "/images/pages/techcare/upside-gown-giraffe-img.webp",
-    width: 969,
-    height: 1622,
+    // Zirafah.jpg (24527×43502) cut out from its white background, decontaminated edges,
+    // downscaled to 1083×1920 (3× the 640px max display height) and saved as lossless WebP
+    src: "/images/pages/techcare/zirafah.webp",
+    width: 1083,
+    height: 1920,
     alt: "A giraffe bending its long neck over to look at you upside down",
   },
   computers: {
@@ -63,21 +64,21 @@ export default function TechCarePage() {
             <Image
               src="/images/techcare/techcare-logo.webp"
               alt="TechCare"
-              width={1065}
-              height={216}
+              width={2200}
+              height={426}
               priority
               className="h-11 w-auto sm:h-14 dark:hidden"
             />
             <Image
               src="/images/techcare/techcare-logo-dark.webp"
               alt="TechCare"
-              width={1065}
-              height={216}
+              width={2200}
+              height={426}
               className="hidden h-11 w-auto sm:h-14 dark:block"
             />
             <h1
               id="tc-title"
-              className="mt-6 font-display text-[clamp(2.5rem,1.5rem+3.4vw,4.25rem)] leading-[1.05] font-bold tracking-[-0.03em] text-[#5b5966] dark:text-ink"
+              className="mt-6 font-display text-[clamp(2.5rem,1.5rem+3.4vw,4.25rem)] leading-[1.05] font-bold tracking-[-0.03em] text-[#4a4857] dark:text-ink"
             >
               {higherView.title}{" "}
               <span className="relative inline-block">

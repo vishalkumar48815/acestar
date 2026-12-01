@@ -1,12 +1,659 @@
 {
   "albums": [
     {
+      "id": "ai-powered-2026",
+      "title": "AI Powered Business & Education",
+      "year": "2026",
+      "description": "Acestar's AI Powered Business and AI Powered Education sessions: live demos, talks and hands-on activities.",
+      "cover": "ai-powered-2026-008",
+      "photos": [
+        {
+          "id": "ai-powered-2026-006",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-006.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Guests trying a hands-on demo at Acestar's AI Powered Business event"
+        },
+        {
+          "id": "ai-powered-2026-007",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-007.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Acestar team helping guests at the Adobe Platinum Reseller stand"
+        },
+        {
+          "id": "ai-powered-2026-008",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-008.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Presenters on stage at AI Powered Business"
+        },
+        {
+          "id": "ai-powered-2026-009",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-009.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Audience watching a stage session"
+        },
+        {
+          "id": "ai-powered-2026-010",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-010.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Stage performance with heart visuals"
+        },
+        {
+          "id": "ai-powered-2026-011",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-011.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Speaker presenting to the seminar room"
+        },
+        {
+          "id": "ai-powered-2026-012",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-012.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Full room for a session on AI in business"
+        },
+        {
+          "id": "ai-powered-2026-013",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-013.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Speaker presenting his session"
+        },
+        {
+          "id": "ai-powered-2026-014",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-014.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Speaker sharing insights at the AI Powered Business event"
+        },
+        {
+          "id": "ai-powered-2026-015",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-015.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Session on securing AI innovation"
+        },
+        {
+          "id": "ai-powered-2026-016",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-016.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Attendees between the Acestar and Adobe banners"
+        },
+        {
+          "id": "ai-powered-2026-017",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-017.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Attendees standing for an interactive activity"
+        },
+        {
+          "id": "ai-powered-2026-018",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-018.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Attendees joining a hands-up activity"
+        },
+        {
+          "id": "ai-powered-2026-019",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-019.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Attendees laughing during an interactive session"
+        },
+        {
+          "id": "ai-powered-2026-020",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-020.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Presentation on globally recognised industry certifications"
+        },
+        {
+          "id": "ai-powered-2026-021",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-021.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Group photo of attendees with the Acestar and Adobe banners"
+        },
+        {
+          "id": "ai-powered-2026-022",
+          "src": "/images/media/gallery/ai-powered-2026/ai-powered-2026-022.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Acestar team on stage at AI Powered Education"
+        }
+      ]
+    },
+    {
+      "id": "workshops-2026",
+      "title": "Workshops & Training",
+      "year": "2026",
+      "description": "Hands-on workshops and classroom sessions with Adobe, Microsoft, universities and schools.",
+      "cover": "workshops-2026-109",
+      "photos": [
+        {
+          "id": "workshops-2026-081",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-081.webp",
+          "width": 2560,
+          "height": 1441,
+          "alt": "Students at the Adobe x Taylor's AI Short Film Challenge workshop"
+        },
+        {
+          "id": "workshops-2026-088",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-088.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Students in a classroom training session"
+        },
+        {
+          "id": "workshops-2026-089",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-089.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Students smiling during class"
+        },
+        {
+          "id": "workshops-2026-090",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-090.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Class group photo after a Live Test session"
+        },
+        {
+          "id": "workshops-2026-093",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-093.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Group photo on stage with the Acestar banners"
+        },
+        {
+          "id": "workshops-2026-101",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-101.webp",
+          "width": 2560,
+          "height": 1920,
+          "alt": "Packed lecture theatre for an Acestar session"
+        },
+        {
+          "id": "workshops-2026-105",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-105.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Acestar staff guiding participants at a hands-on session"
+        },
+        {
+          "id": "workshops-2026-107",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-107.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Microsoft workshop training room"
+        },
+        {
+          "id": "workshops-2026-109",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-109.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Group photo at the Microsoft workshop"
+        },
+        {
+          "id": "workshops-2026-110",
+          "src": "/images/media/gallery/workshops-2026/workshops-2026-110.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Workshop participants' group photo"
+        }
+      ]
+    },
+    {
+      "id": "future-of-creative-work-2026",
+      "title": "The Future of Creative Work",
+      "year": "2026",
+      "description": "Acestar with ASUS, AMD and Adobe: talks, live demos, lucky draws and prizes for the creative community.",
+      "cover": "future-of-creative-work-2026-051",
+      "photos": [
+        {
+          "id": "future-of-creative-work-2026-046",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-046.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Guests at the registration desk"
+        },
+        {
+          "id": "future-of-creative-work-2026-047",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-047.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Guests receiving their event passes"
+        },
+        {
+          "id": "future-of-creative-work-2026-048",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-048.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Guests at the ASUS x AMD photo wall"
+        },
+        {
+          "id": "future-of-creative-work-2026-050",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-050.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Acestar specialist beside a demo screen"
+        },
+        {
+          "id": "future-of-creative-work-2026-051",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-051.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Guest with a prize at The Future of Creative Work photo wall"
+        },
+        {
+          "id": "future-of-creative-work-2026-052",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-052.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Guests exploring the exhibition area"
+        },
+        {
+          "id": "future-of-creative-work-2026-054",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-054.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Ballroom audience raising their hands"
+        },
+        {
+          "id": "future-of-creative-work-2026-055",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-055.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Audience enjoying the session"
+        },
+        {
+          "id": "future-of-creative-work-2026-056",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-056.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Wide view of the ballroom during a presentation"
+        },
+        {
+          "id": "future-of-creative-work-2026-057",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-057.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Speaker presenting on stage"
+        },
+        {
+          "id": "future-of-creative-work-2026-058",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-058.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Presentation on why clients choose ASUS commercial PCs"
+        },
+        {
+          "id": "future-of-creative-work-2026-059",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-059.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Durability demo of an ASUS laptop"
+        },
+        {
+          "id": "future-of-creative-work-2026-060",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-060.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "AMD speaker on stage"
+        },
+        {
+          "id": "future-of-creative-work-2026-061",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-061.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Presenter introducing the ASUS ExpertBook P Series"
+        },
+        {
+          "id": "future-of-creative-work-2026-062",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-062.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Presenter demonstrating creative software"
+        },
+        {
+          "id": "future-of-creative-work-2026-063",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-063.webp",
+          "width": 2560,
+          "height": 1440,
+          "alt": "Group photo of all attendees"
+        },
+        {
+          "id": "future-of-creative-work-2026-064",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-064.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Acestar, ASUS and AMD team photo"
+        },
+        {
+          "id": "future-of-creative-work-2026-065",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-065.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "The ballroom set up for the event"
+        },
+        {
+          "id": "future-of-creative-work-2026-066",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-066.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Guest holding a lucky-draw prize"
+        },
+        {
+          "id": "future-of-creative-work-2026-067",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-067.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Celebration on stage under the lights"
+        },
+        {
+          "id": "future-of-creative-work-2026-068",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-068.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Speaker sharing a creative workflow"
+        },
+        {
+          "id": "future-of-creative-work-2026-069",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-069.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Close-up of creative work on a laptop"
+        },
+        {
+          "id": "future-of-creative-work-2026-070",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-070.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Attendee listening intently"
+        },
+        {
+          "id": "future-of-creative-work-2026-071",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-071.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Lucky-draw winner receiving a voucher"
+        },
+        {
+          "id": "future-of-creative-work-2026-072",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-072.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Lucky-draw winner receiving a voucher"
+        },
+        {
+          "id": "future-of-creative-work-2026-073",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-073.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Lucky-draw winner receiving a voucher"
+        },
+        {
+          "id": "future-of-creative-work-2026-075",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-075.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Winner of an Adobe Certified Professional workshop voucher"
+        },
+        {
+          "id": "future-of-creative-work-2026-076",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-076.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Grand prize winner receiving an ASUS ExpertBook"
+        },
+        {
+          "id": "future-of-creative-work-2026-077",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-077.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Guests posing together"
+        },
+        {
+          "id": "future-of-creative-work-2026-078",
+          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-078.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Acestar team group photo"
+        }
+      ]
+    },
+    {
+      "id": "mces-2026",
+      "title": "MCES 2026",
+      "year": "2026",
+      "description": "The Micro-Credentials Education Summit 2026 and the ACP 2026 championship winners.",
+      "cover": "mces-2026-026",
+      "photos": [
+        {
+          "id": "mces-2026-026",
+          "src": "/images/media/gallery/mces-2026/mces-2026-026.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Host on stage at the Micro-Credentials Education Summit 2026"
+        },
+        {
+          "id": "mces-2026-036",
+          "src": "/images/media/gallery/mces-2026/mces-2026-036.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "ACP 2026 Top 3 winners with their prizes"
+        },
+        {
+          "id": "mces-2026-043",
+          "src": "/images/media/gallery/mces-2026/mces-2026-043.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Students cheering with their certificates under confetti"
+        },
+        {
+          "id": "mces-2026-005",
+          "src": "/images/media/gallery/mces-2026/mces-2026-005.webp",
+          "width": 2560,
+          "height": 1203,
+          "alt": "Students celebrating on the MCES stage"
+        },
+        {
+          "id": "mces-2026-024",
+          "src": "/images/media/gallery/mces-2026/mces-2026-024.webp",
+          "width": 2560,
+          "height": 1706,
+          "alt": "Dance performance under the stage lights"
+        },
+        {
+          "id": "mces-2026-025",
+          "src": "/images/media/gallery/mces-2026/mces-2026-025.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Audience watching the opening of MCES 2026"
+        },
+        {
+          "id": "mces-2026-027",
+          "src": "/images/media/gallery/mces-2026/mces-2026-027.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Speaker at the MCES 2026 podium"
+        },
+        {
+          "id": "mces-2026-028",
+          "src": "/images/media/gallery/mces-2026/mces-2026-028.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Honourees with flowers on the ballroom floor"
+        },
+        {
+          "id": "mces-2026-029",
+          "src": "/images/media/gallery/mces-2026/mces-2026-029.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Keynote presentation to the MCES 2026 audience"
+        },
+        {
+          "id": "mces-2026-030",
+          "src": "/images/media/gallery/mces-2026/mces-2026-030.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Guests honoured in front of the full ballroom"
+        },
+        {
+          "id": "mces-2026-032",
+          "src": "/images/media/gallery/mces-2026/mces-2026-032.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Guests at the MCES 2026 photo wall"
+        },
+        {
+          "id": "mces-2026-033",
+          "src": "/images/media/gallery/mces-2026/mces-2026-033.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Panel discussion at MCES 2026"
+        },
+        {
+          "id": "mces-2026-034",
+          "src": "/images/media/gallery/mces-2026/mces-2026-034.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Audience under the stage lights"
+        },
+        {
+          "id": "mces-2026-035",
+          "src": "/images/media/gallery/mces-2026/mces-2026-035.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Wide view of the MCES 2026 ballroom and stage"
+        },
+        {
+          "id": "mces-2026-037",
+          "src": "/images/media/gallery/mces-2026/mces-2026-037.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "ACP 2026 Top 10 winners on stage"
+        },
+        {
+          "id": "mces-2026-038",
+          "src": "/images/media/gallery/mces-2026/mces-2026-038.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Certified students' group photo on the MCES 2026 stage"
+        },
+        {
+          "id": "mces-2026-039",
+          "src": "/images/media/gallery/mces-2026/mces-2026-039.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "MCES 2026 award recipients with the audience"
+        },
+        {
+          "id": "mces-2026-041",
+          "src": "/images/media/gallery/mces-2026/mces-2026-041.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Students celebrating on stage at MCES 2026"
+        },
+        {
+          "id": "mces-2026-045",
+          "src": "/images/media/gallery/mces-2026/mces-2026-045.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Speakers with a live sketch-notes board"
+        }
+      ]
+    },
+    {
+      "id": "events-2025",
+      "title": "Acestar Events 2025",
+      "year": "2025",
+      "description": "Meet the Client 2025: a full house of customers and partners.",
+      "cover": "events-2025-000",
+      "photos": [
+        {
+          "id": "events-2025-000",
+          "src": "/images/media/gallery/events-2025/events-2025-000.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Audience at Acestar's Meet the Client event"
+        },
+        {
+          "id": "events-2025-099",
+          "src": "/images/media/gallery/events-2025/events-2025-099.webp",
+          "width": 2048,
+          "height": 1536,
+          "alt": "Packed auditorium at the Meet the Client event"
+        }
+      ]
+    },
+    {
       "id": "mces",
       "title": "Micro-Credentials Education Summit",
       "year": "2023–2025",
       "description": "MCES and the Malaysia National Championship grand finales: celebrating Malaysia's certified creative and digital talent.",
       "cover": "web-11",
       "photos": [
+        {
+          "id": "mces-001",
+          "src": "/images/media/gallery/mces/mces-001.webp",
+          "width": 2560,
+          "height": 1703,
+          "alt": "MCES 2025 winners with their trophy and certificates"
+        },
+        {
+          "id": "mces-094",
+          "src": "/images/media/gallery/mces/mces-094.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Champions with trophies in front of the MCES backdrop"
+        },
+        {
+          "id": "mces-096",
+          "src": "/images/media/gallery/mces/mces-096.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Champions raising their trophies at the national championship"
+        },
+        {
+          "id": "mces-003",
+          "src": "/images/media/gallery/mces/mces-003.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Winners on stage with their prize cheque at MCES 2025"
+        },
+        {
+          "id": "mces-004",
+          "src": "/images/media/gallery/mces/mces-004.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Certified students celebrating with their certificates"
+        },
+        {
+          "id": "mces-002",
+          "src": "/images/media/gallery/mces/mces-002.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Students cheering at MCES 2025"
+        },
+        {
+          "id": "mces-095",
+          "src": "/images/media/gallery/mces/mces-095.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Finalists in the audience at MCES 2025"
+        },
+        {
+          "id": "mces-097",
+          "src": "/images/media/gallery/mces/mces-097.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Winners with trophies making heart signs on stage"
+        },
         {
           "id": "web-11",
           "src": "/images/media/gallery/mces/web-11.webp",

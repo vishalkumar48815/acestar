@@ -71,17 +71,18 @@ export const partners = {
   eyebrow: "Our Technology Partners",
   title: ["Bringing You the Best in Technology."],
   lead: "We work with leading global technology providers to bring the right solutions for your business.",
-  /** Revealed by "Show more" (official wordmarks from acestar.my). */
+  /** Revealed by "Show more". Lenovo, ASUS, Microsoft, Autodesk, Jabra GN and Logitech are the
+   *  official files from the Acestar Drive (Vishal/LOGO); originals in legacy/brand/logos. */
   more: [
     { name: "Apple", src: "/images/partners/wall/apple.webp", width: 583, height: 225 },
     { name: "HP", src: "/images/partners/wall/hp.webp", width: 268, height: 268 },
-    { name: "Lenovo", src: "/images/partners/wall/lenovo.webp", width: 666, height: 193 },
-    { name: "ASUS", src: "/images/partners/wall/asus.webp", width: 800, height: 166 },
+    { name: "Lenovo", src: "/images/partners/wall/lenovo.webp", width: 897, height: 300 },
+    { name: "ASUS", src: "/images/partners/wall/asus.webp", width: 929, height: 193 },
     { name: "Adobe", src: "/images/partners/wall/adobe.webp", width: 667, height: 116, wide: true },
-    { name: "Microsoft", src: "/images/partners/wall/microsoft.webp", width: 730, height: 109, wide: true },
-    { name: "Autodesk", src: "/images/partners/wall/autodesk.webp", width: 693, height: 72 },
-    { name: "Jabra", src: "/images/partners/wall/jabra.webp", width: 800, height: 272 },
-    { name: "Logitech", src: "/images/partners/wall/logitech.webp", width: 434, height: 132 },
+    { name: "Microsoft", src: "/images/partners/wall/microsoft.webp", width: 1000, height: 214, wide: true },
+    { name: "Autodesk", src: "/images/partners/wall/autodesk.webp", width: 676, height: 71 },
+    { name: "Jabra", src: "/images/partners/wall/jabra.webp", width: 880, height: 300 },
+    { name: "Logitech", src: "/images/partners/wall/logitech.webp", width: 1000, height: 298 },
   ],
   logos: [
     { vendor: "Adobe", product: "Acrobat Studio", icon: "/images/partners/ai/adobe-acrobat.webp" },

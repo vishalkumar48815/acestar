@@ -18,6 +18,7 @@
     "db:seed": "tsx scripts/db/seed.ts",
     "db:reset": "tsx scripts/db/seed.ts --force",
     "db:cleanup-media": "tsx scripts/db/cleanup-media.ts",
+    "db:sync-gallery": "tsx scripts/db/sync-gallery.ts",
     "admin:password": "node scripts/hash-password.mjs"
   },
   "dependencies": {

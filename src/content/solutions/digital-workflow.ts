@@ -27,7 +27,8 @@ export type WorkflowSection = {
   highlights?: Feature[];
   icons?: Img[];
   stats?: { value: string; label: string }[];
-  partners?: { logo?: Img; name: string; body: string }[];
+  /** logoDark: a version for dark mode. Without it the logo is turned white in dark mode. */
+  partners?: { logo?: Img; logoDark?: Img; name: string; body: string }[];
   link?: Cta;
 };
 
@@ -107,12 +108,16 @@ export const sections: WorkflowSection[] = [
       },
       {
         name: "Jabra",
-        logo: asset("2022/09/Jabra_Logo.png", "Jabra"),
+        // Official Jabra GN badge (Acestar Drive, Vishal/LOGO): yellow card, works on light and dark.
+        logo: { src: "/images/partners/wall/jabra.webp", width: 880, height: 300, alt: "Jabra GN" },
+        logoDark: { src: "/images/partners/wall/jabra.webp", width: 880, height: 300, alt: "Jabra GN" },
         body: "Professional headsets and speakerphones.",
       },
       {
         name: "Logitech",
-        logo: asset("2021/12/Logitech_logo.svg_.png", "Logitech"),
+        // Official Logitech wordmark (Acestar Drive, Vishal/LOGO): black for light mode, white for dark.
+        logo: { src: "/images/partners/wall/logitech.webp", width: 1000, height: 298, alt: "Logitech" },
+        logoDark: { src: "/images/partners/wall/logitech-white.webp", width: 1000, height: 298, alt: "Logitech" },
         body: "Conference cameras, webcams and room kits.",
       },
     ],

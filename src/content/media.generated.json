@@ -146,13 +146,13 @@
   },
   "partners.autodesk": {
     "src": "/images/partners/autodesk.webp",
-    "width": 752,
-    "height": 332
+    "width": 1504,
+    "height": 664
   },
   "partners.certiport": {
     "src": "/images/partners/certiport.webp",
-    "width": 752,
-    "height": 332
+    "width": 1504,
+    "height": 664
   },
   "partners.hp": {
     "src": "/images/partners/hp.webp",
@@ -161,12 +161,12 @@
   },
   "partners.lenovo": {
     "src": "/images/partners/lenovo.webp",
-    "width": 752,
-    "height": 332
+    "width": 1504,
+    "height": 664
   },
   "partners.microsoft": {
     "src": "/images/partners/microsoft.webp",
-    "width": 752,
-    "height": 332
+    "width": 1504,
+    "height": 664
   }
 }
