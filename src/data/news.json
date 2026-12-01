@@ -1,6 +1,35 @@
 {
   "items": [
     {
+      "id": "2026-08-14-penuntut-upsi-harumkan-nama-negara-raih-tempat-ketiga-kejohanan-adobe-dunia",
+      "title": "Penuntut UPSI harumkan nama negara, raih tempat ketiga Kejohanan Adobe Dunia 2026",
+      "date": "2026-08-14",
+      "publisher": "Harian Metro",
+      "language": "ms",
+      "excerpt": "Penuntut Universiti Pendidikan Sultan Idris (UPSI), Muhammad Fawwaz Haiqal Mohd Fuaad, meraih tempat ketiga dalam 2026 Adobe Certified Professional World Championship di Anaheim, California. Acestar, penganjur rasmi Kejohanan Kebangsaan ACP 2026 dan penaja juara kebangsaan, membawa lima bakat Malaysia ke pentas dunia.",
+      "url": "https://www.hmetro.com.my/amp/mutakhir/2026/08/1398080/penuntut-upsi-harumkan-nama-negara-raih-tempat-ketiga-kejohanan-adobe-dunia",
+      "image": {
+        "src": "/images/media/news/2026-08-14-penuntut-upsi-harumkan-nama-negara-raih-tempat-ketiga-kejohanan-adobe-dunia.webp",
+        "width": 1200,
+        "height": 900
+      }
+    },
+    {
+      "id": "2026-08-10-young-locals-bring-home-top-global-digital-honours",
+      "title": "Young locals bring home top global digital honours",
+      "date": "2026-08-10",
+      "publisher": "The Star",
+      "language": "en",
+      "excerpt": "Malaysian students won World 3rd Place, World 4th Place and the People's Choice Award at the 2026 Adobe Certified Professional World Championship in Anaheim, California. Acestar-sponsored national champion Muhammad Fawwaz Haiqal Mohd Fuaad of UPSI took third place, and UiTM Sarawak's Muhammad Nafiz Asyraaf Mohd Nazrin placed fourth.",
+      "url": "https://www.thestar.com.my/metro/metro-news/2026/08/10/young-locals-bring-home-top-global-digital-honours",
+      "image": {
+        "src": "/images/media/news/2026-08-10-young-locals-bring-home-top-global-digital-honours.webp",
+        "width": 1240,
+        "height": 775
+      },
+      "featured": true
+    },
+    {
       "id": "2024-08-05-certiport-names-2024-adobe-certified-professional-world-champion-from",
       "title": "Certiport Names 2024 Adobe Certified Professional World Champion from Malaysia",
       "date": "2024-08-05",
@@ -12,8 +41,7 @@
         "src": "/images/media/news/2024-08-05-certiport-names-2024-adobe-certified-professional-world-champion-from-hd.webp",
         "width": 1600,
         "height": 880
-      },
-      "featured": true
+      }
     },
     {
       "id": "2024-08-05-pelajar-politeknik-juara-adobe-certified-professional-world-champions",

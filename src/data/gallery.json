@@ -129,81 +129,69 @@
       ]
     },
     {
-      "id": "workshops-2026",
-      "title": "Workshops & Training",
+      "id": "adobe-hackathon-2026",
+      "title": "Adobe Hackathon",
       "year": "2026",
-      "description": "Hands-on workshops and classroom sessions with Adobe, Microsoft, universities and schools.",
-      "cover": "workshops-2026-109",
+      "description": "The Adobe x Taylor's AI Short Film Challenge: students creating short films with Adobe's creative and AI tools.",
+      "cover": "adobe-hackathon-2026-081",
       "photos": [
         {
-          "id": "workshops-2026-081",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-081.webp",
+          "id": "adobe-hackathon-2026-081",
+          "src": "/images/media/gallery/adobe-hackathon-2026/adobe-hackathon-2026-081.webp",
           "width": 2560,
           "height": 1441,
           "alt": "Students at the Adobe x Taylor's AI Short Film Challenge workshop"
         },
         {
-          "id": "workshops-2026-088",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-088.webp",
-          "width": 2560,
-          "height": 1707,
-          "alt": "Students in a classroom training session"
-        },
-        {
-          "id": "workshops-2026-089",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-089.webp",
-          "width": 2560,
-          "height": 1707,
-          "alt": "Students smiling during class"
-        },
-        {
-          "id": "workshops-2026-090",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-090.webp",
-          "width": 2560,
-          "height": 1707,
-          "alt": "Class group photo after a Live Test session"
-        },
-        {
-          "id": "workshops-2026-093",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-093.webp",
-          "width": 2560,
-          "height": 1707,
-          "alt": "Group photo on stage with the Acestar banners"
-        },
-        {
-          "id": "workshops-2026-101",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-101.webp",
+          "id": "adobe-hackathon-2026-101",
+          "src": "/images/media/gallery/adobe-hackathon-2026/adobe-hackathon-2026-101.webp",
           "width": 2560,
           "height": 1920,
-          "alt": "Packed lecture theatre for an Acestar session"
+          "alt": "Packed lecture theatre at the Adobe Hackathon"
+        }
+      ]
+    },
+    {
+      "id": "ai-powered-workflow-2026",
+      "title": "The AI Powered Workflow",
+      "year": "2026",
+      "description": "Hands-on sessions showing how AI fits into everyday work, with Acestar and Microsoft.",
+      "cover": "ai-powered-workflow-2026-109",
+      "photos": [
+        {
+          "id": "ai-powered-workflow-2026-109",
+          "src": "/images/media/gallery/ai-powered-workflow-2026/ai-powered-workflow-2026-109.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Group photo at The AI Powered Workflow"
         },
         {
-          "id": "workshops-2026-105",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-105.webp",
+          "id": "ai-powered-workflow-2026-107",
+          "src": "/images/media/gallery/ai-powered-workflow-2026/ai-powered-workflow-2026-107.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Training room at The AI Powered Workflow"
+        },
+        {
+          "id": "ai-powered-workflow-2026-105",
+          "src": "/images/media/gallery/ai-powered-workflow-2026/ai-powered-workflow-2026-105.webp",
           "width": 2560,
           "height": 1707,
           "alt": "Acestar staff guiding participants at a hands-on session"
         },
         {
-          "id": "workshops-2026-107",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-107.webp",
+          "id": "ai-powered-workflow-2026-110",
+          "src": "/images/media/gallery/ai-powered-workflow-2026/ai-powered-workflow-2026-110.webp",
           "width": 2560,
           "height": 1707,
-          "alt": "Microsoft workshop training room"
+          "alt": "Participants' group photo at The AI Powered Workflow"
         },
         {
-          "id": "workshops-2026-109",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-109.webp",
+          "id": "ai-powered-workflow-2026-093",
+          "src": "/images/media/gallery/ai-powered-workflow-2026/ai-powered-workflow-2026-093.webp",
           "width": 2560,
           "height": 1707,
-          "alt": "Group photo at the Microsoft workshop"
-        },
-        {
-          "id": "workshops-2026-110",
-          "src": "/images/media/gallery/workshops-2026/workshops-2026-110.webp",
-          "width": 2560,
-          "height": 1707,
-          "alt": "Workshop participants' group photo"
+          "alt": "Group photo on stage with the Acestar banners"
         }
       ]
     },
@@ -376,41 +364,6 @@
           "alt": "Attendee listening intently"
         },
         {
-          "id": "future-of-creative-work-2026-071",
-          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-071.webp",
-          "width": 2560,
-          "height": 1708,
-          "alt": "Lucky-draw winner receiving a voucher"
-        },
-        {
-          "id": "future-of-creative-work-2026-072",
-          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-072.webp",
-          "width": 2560,
-          "height": 1708,
-          "alt": "Lucky-draw winner receiving a voucher"
-        },
-        {
-          "id": "future-of-creative-work-2026-073",
-          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-073.webp",
-          "width": 2560,
-          "height": 1708,
-          "alt": "Lucky-draw winner receiving a voucher"
-        },
-        {
-          "id": "future-of-creative-work-2026-075",
-          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-075.webp",
-          "width": 2560,
-          "height": 1708,
-          "alt": "Winner of an Adobe Certified Professional workshop voucher"
-        },
-        {
-          "id": "future-of-creative-work-2026-076",
-          "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-076.webp",
-          "width": 2560,
-          "height": 1707,
-          "alt": "Grand prize winner receiving an ASUS ExpertBook"
-        },
-        {
           "id": "future-of-creative-work-2026-077",
           "src": "/images/media/gallery/future-of-creative-work-2026/future-of-creative-work-2026-077.webp",
           "width": 2560,
@@ -453,13 +406,6 @@
           "width": 2560,
           "height": 1707,
           "alt": "Students cheering with their certificates under confetti"
-        },
-        {
-          "id": "mces-2026-005",
-          "src": "/images/media/gallery/mces-2026/mces-2026-005.webp",
-          "width": 2560,
-          "height": 1203,
-          "alt": "Students celebrating on the MCES stage"
         },
         {
           "id": "mces-2026-024",
@@ -569,25 +515,127 @@
       ]
     },
     {
-      "id": "events-2025",
-      "title": "Acestar Events 2025",
-      "year": "2025",
-      "description": "Meet the Client 2025: a full house of customers and partners.",
-      "cover": "events-2025-000",
+      "id": "live-test-apu-2026",
+      "title": "Live Test at APU",
+      "year": "2026",
+      "description": "Students sitting their certification live test at Asia Pacific University (APU).",
+      "cover": "live-test-apu-2026-090",
       "photos": [
         {
-          "id": "events-2025-000",
-          "src": "/images/media/gallery/events-2025/events-2025-000.webp",
+          "id": "live-test-apu-2026-090",
+          "src": "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-090.webp",
           "width": 2560,
           "height": 1707,
-          "alt": "Audience at Acestar's Meet the Client event"
+          "alt": "Class group photo after the Live Test at APU"
         },
         {
-          "id": "events-2025-099",
-          "src": "/images/media/gallery/events-2025/events-2025-099.webp",
+          "id": "live-test-apu-2026-088",
+          "src": "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-088.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Students during the Live Test at APU"
+        },
+        {
+          "id": "live-test-apu-2026-089",
+          "src": "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-089.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Students smiling during class"
+        },
+        {
+          "id": "live-test-apu-2026-099",
+          "src": "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-099.webp",
           "width": 2048,
           "height": 1536,
-          "alt": "Packed auditorium at the Meet the Client event"
+          "alt": "Packed auditorium at APU"
+        }
+      ]
+    },
+    {
+      "id": "alumni-acp-2025",
+      "title": "ACP Alumni",
+      "year": "2025",
+      "description": "Adobe Certified Professional alumni coming together to celebrate the next generation of champions.",
+      "cover": "alumni-acp-2025-n01",
+      "photos": [
+        {
+          "id": "alumni-acp-2025-n01",
+          "src": "/images/media/gallery/alumni-acp-2025/alumni-acp-2025-n01.webp",
+          "width": 2560,
+          "height": 1440,
+          "alt": "ACP alumni gathering on a rooftop at night"
+        },
+        {
+          "id": "alumni-acp-2025-n02",
+          "src": "/images/media/gallery/alumni-acp-2025/alumni-acp-2025-n02.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "ACP alumni group photo"
+        },
+        {
+          "id": "alumni-acp-2025-n03",
+          "src": "/images/media/gallery/alumni-acp-2025/alumni-acp-2025-n03.webp",
+          "width": 2560,
+          "height": 1899,
+          "alt": "ACP alumni celebrating at night with the city behind them"
+        },
+        {
+          "id": "alumni-acp-2025-n04",
+          "src": "/images/media/gallery/alumni-acp-2025/alumni-acp-2025-n04.webp",
+          "width": 2560,
+          "height": 1573,
+          "alt": "ACP alumni posing together"
+        },
+        {
+          "id": "alumni-acp-2025-095",
+          "src": "/images/media/gallery/alumni-acp-2025/alumni-acp-2025-095.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "ACP alumni cheering in the audience"
+        }
+      ]
+    },
+    {
+      "id": "edu-event-2025",
+      "title": "EDU Event",
+      "year": "2025",
+      "description": "Educators getting hands-on with creative and AI tools for the classroom, with Acestar.",
+      "cover": "edu-event-2025-n01",
+      "photos": [
+        {
+          "id": "edu-event-2025-n01",
+          "src": "/images/media/gallery/edu-event-2025/edu-event-2025-n01.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Educators holding up their work at the education event"
+        },
+        {
+          "id": "edu-event-2025-n02",
+          "src": "/images/media/gallery/edu-event-2025/edu-event-2025-n02.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Trying a creative app demo on a phone and laptop"
+        },
+        {
+          "id": "edu-event-2025-n03",
+          "src": "/images/media/gallery/edu-event-2025/edu-event-2025-n03.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Educators at a hands-on session"
+        },
+        {
+          "id": "edu-event-2025-n04",
+          "src": "/images/media/gallery/edu-event-2025/edu-event-2025-n04.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Educators working on laptops during the workshop"
+        },
+        {
+          "id": "edu-event-2025-n05",
+          "src": "/images/media/gallery/edu-event-2025/edu-event-2025-n05.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Educators exploring creative tools on their laptops"
         }
       ]
     },
@@ -613,13 +661,6 @@
           "alt": "Champions with trophies in front of the MCES backdrop"
         },
         {
-          "id": "mces-096",
-          "src": "/images/media/gallery/mces/mces-096.webp",
-          "width": 2560,
-          "height": 1707,
-          "alt": "Champions raising their trophies at the national championship"
-        },
-        {
           "id": "mces-003",
           "src": "/images/media/gallery/mces/mces-003.webp",
           "width": 2560,
@@ -641,18 +682,109 @@
           "alt": "Students cheering at MCES 2025"
         },
         {
-          "id": "mces-095",
-          "src": "/images/media/gallery/mces/mces-095.webp",
+          "id": "mces-005",
+          "src": "/images/media/gallery/mces/mces-005.webp",
           "width": 2560,
-          "height": 1707,
-          "alt": "Finalists in the audience at MCES 2025"
+          "height": 1203,
+          "alt": "Students celebrating on the MCES stage"
         },
         {
-          "id": "mces-097",
-          "src": "/images/media/gallery/mces/mces-097.webp",
+          "id": "mces-2025-n01",
+          "src": "/images/media/gallery/mces/mces-2025-n01.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "MCES 2025 winners on stage"
+        },
+        {
+          "id": "mces-2025-n02",
+          "src": "/images/media/gallery/mces/mces-2025-n02.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Students celebrating under confetti at MCES 2025"
+        },
+        {
+          "id": "mces-2025-n03",
+          "src": "/images/media/gallery/mces/mces-2025-n03.webp",
           "width": 2560,
           "height": 1707,
-          "alt": "Winners with trophies making heart signs on stage"
+          "alt": "Winners with trophies at the MCES 2025 photo wall"
+        },
+        {
+          "id": "mces-2025-n04",
+          "src": "/images/media/gallery/mces/mces-2025-n04.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Natalie Sit speaking at MCES 2025"
+        },
+        {
+          "id": "mces-2025-n05",
+          "src": "/images/media/gallery/mces/mces-2025-n05.webp",
+          "width": 1707,
+          "height": 2560,
+          "alt": "Natalie Sit at the MCES 2025 podium"
+        },
+        {
+          "id": "mces-2025-n06",
+          "src": "/images/media/gallery/mces/mces-2025-n06.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "The MCES 2025 stage"
+        },
+        {
+          "id": "mces-2025-n07",
+          "src": "/images/media/gallery/mces/mces-2025-n07.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Dance performance on the MCES 2025 stage"
+        },
+        {
+          "id": "mces-2025-n08",
+          "src": "/images/media/gallery/mces/mces-2025-n08.webp",
+          "width": 2560,
+          "height": 1708,
+          "alt": "Audience celebrating at MCES 2025"
+        },
+        {
+          "id": "mces-2025-n09",
+          "src": "/images/media/gallery/mces/mces-2025-n09.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Guest celebrating at MCES 2025"
+        },
+        {
+          "id": "mces-2025-n10",
+          "src": "/images/media/gallery/mces/mces-2025-n10.webp",
+          "width": 2560,
+          "height": 1706,
+          "alt": "Guests at the MCES 2025 photo wall"
+        },
+        {
+          "id": "mces-2025-n11",
+          "src": "/images/media/gallery/mces/mces-2025-n11.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Guest with an MCES sign at the photo wall"
+        },
+        {
+          "id": "mces-2025-n12",
+          "src": "/images/media/gallery/mces/mces-2025-n12.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Student artwork on display at MCES 2025"
+        },
+        {
+          "id": "mces-2025-n13",
+          "src": "/images/media/gallery/mces/mces-2025-n13.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Partner booth at MCES 2025"
+        },
+        {
+          "id": "mces-2025-n14",
+          "src": "/images/media/gallery/mces/mces-2025-n14.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "MCES 2025 name cards"
         },
         {
           "id": "web-11",
@@ -807,6 +939,50 @@
           "width": 1924,
           "height": 1284,
           "alt": "Keynote session at the summit"
+        }
+      ]
+    },
+    {
+      "id": "official-launch-2025",
+      "title": "Official Launch",
+      "year": "2025",
+      "description": "Acestar's Official Launch with customers and partners.",
+      "cover": "official-launch-2025-n01",
+      "photos": [
+        {
+          "id": "official-launch-2025-n01",
+          "src": "/images/media/gallery/official-launch-2025/official-launch-2025-n01.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Group photo of guests at the Acestar Official Launch"
+        },
+        {
+          "id": "official-launch-2025-n02",
+          "src": "/images/media/gallery/official-launch-2025/official-launch-2025-n02.webp",
+          "width": 1707,
+          "height": 2560,
+          "alt": "Speaker at the Acestar Official Launch"
+        },
+        {
+          "id": "official-launch-2025-n03",
+          "src": "/images/media/gallery/official-launch-2025/official-launch-2025-n03.webp",
+          "width": 1707,
+          "height": 2560,
+          "alt": "Speaker addressing guests at the Official Launch"
+        },
+        {
+          "id": "official-launch-2025-n04",
+          "src": "/images/media/gallery/official-launch-2025/official-launch-2025-n04.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Presenter on stage at the Official Launch"
+        },
+        {
+          "id": "official-launch-2025-000",
+          "src": "/images/media/gallery/official-launch-2025/official-launch-2025-000.webp",
+          "width": 2560,
+          "height": 1707,
+          "alt": "Audience at the Acestar Official Launch"
         }
       ]
     },
