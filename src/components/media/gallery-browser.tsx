@@ -62,6 +62,29 @@ export function GalleryBrowser({ albums }: { albums: Album[] }) {
   const [active, setActive] = useState<string>("all");
   const [open, setOpen] = useState<{ items: Item[]; index: number } | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  // Album carousel: one row on every screen; arrows page through it.
+  const updateEdge = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+  }, []);
+  useEffect(() => {
+    updateEdge();
+    window.addEventListener("resize", updateEdge);
+    return () => window.removeEventListener("resize", updateEdge);
+  }, [updateEdge, albums.length]);
+  const page = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector("li");
+    const gap = parseFloat(getComputedStyle(el).columnGap || "0") || 0;
+    const step = card ? card.getBoundingClientRect().width + gap : 0;
+    const perView = step ? Math.max(1, Math.floor((el.clientWidth + gap + 1) / step)) : 1;
+    el.scrollBy({ left: dir * (step ? step * perView : el.clientWidth), behavior: "smooth" });
+  };
 
   const shown = active === "all" ? albums : albums.filter((a) => a.id === active);
   const total = albums.reduce((n, a) => n + a.photos.length, 0);
@@ -73,64 +96,91 @@ export function GalleryBrowser({ albums }: { albums: Album[] }) {
 
   return (
     <div>
-      {/* Album covers */}
-      <ul
-        aria-label="Albums"
-        className="-mx-5 flex snap-x [scrollbar-width:none] gap-3 overflow-x-auto px-5 pb-2 sm:gap-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
-      >
-        {albums.map((a, i) => {
-          const cover = a.photos.find((p) => p.id === a.cover) ?? a.photos[0];
-          const on = active === a.id;
-          return (
-            <li key={a.id} className="w-[62%] shrink-0 snap-start sm:w-[38%] lg:w-auto">
-              <button
-                type="button"
-                aria-pressed={on}
-                onClick={() => select(a.id)}
-                className={cn(
-                  "group/album relative block aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] text-left transition-[transform,box-shadow] duration-500 ease-out-expo",
-                  "hover:-translate-y-1 focus-visible:-translate-y-1",
-                  on
-                    ? "shadow-[0_0_0_2px_var(--accent-from),0_24px_50px_-20px_color-mix(in_oklab,var(--accent-to)_70%,transparent)]"
-                    : "shadow-[0_18px_40px_-24px_rgb(30_30_90/0.45)]",
-                )}
-                style={{ animation: `fade-up 0.7s var(--ease-out) ${i * 70}ms both` }}
-              >
-                {cover ? (
-                  <Image
-                    src={cover.src}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 230px, 60vw"
-                    quality={90}
-                    className="object-cover transition-transform duration-700 ease-out-expo group-hover/album:scale-[1.06]"
-                  />
-                ) : null}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[linear-gradient(180deg,rgb(8_10_30/0)_35%,rgb(8_10_30/0.85))]"
-                />
-                <span
-                  aria-hidden="true"
+      {/* Album covers: a one-row carousel (swipe on touch, arrows on larger screens) */}
+      <div className="relative">
+        <ul
+          ref={trackRef}
+          onScroll={updateEdge}
+          aria-label="Albums"
+          className="-mx-5 -my-3 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto scroll-smooth px-5 py-3 sm:gap-4 lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
+        >
+          {albums.map((a, i) => {
+            const cover = a.photos.find((p) => p.id === a.cover) ?? a.photos[0];
+            const on = active === a.id;
+            return (
+              <li key={a.id} className="w-[62%] shrink-0 snap-start sm:w-[38%] lg:w-[calc((100%-4rem)/5)]">
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => select(a.id)}
                   className={cn(
-                    "absolute inset-0 bg-[linear-gradient(140deg,color-mix(in_oklab,var(--accent-from)_45%,transparent),color-mix(in_oklab,var(--accent-to)_35%,transparent))] mix-blend-soft-light transition-opacity duration-500",
-                    on ? "opacity-100" : "opacity-0 group-hover/album:opacity-70",
+                    "group/album relative block aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] text-left transition-[transform,box-shadow] duration-500 ease-out-expo",
+                    "hover:-translate-y-1 focus-visible:-translate-y-1",
+                    on
+                      ? "shadow-[0_0_0_2px_var(--accent-from),0_24px_50px_-20px_color-mix(in_oklab,var(--accent-to)_70%,transparent)]"
+                      : "shadow-[0_18px_40px_-24px_rgb(30_30_90/0.45)]",
                   )}
-                />
-                <span className="absolute top-3 left-3 rounded-full bg-[#0b1020]/70 px-2.5 py-1 font-mono text-[0.6875rem] font-medium tracking-wider text-white">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="absolute inset-x-0 bottom-0 p-4">
-                  <span className="block text-[0.75rem] font-medium text-white/70">
-                    {a.year} · {a.photos.length} photos
+                  style={{ animation: `fade-up 0.7s var(--ease-out) ${i * 70}ms both` }}
+                >
+                  {cover ? (
+                    <Image
+                      src={cover.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 230px, (min-width: 640px) 38vw, 62vw"
+                      quality={90}
+                      className="object-cover transition-transform duration-700 ease-out-expo group-hover/album:scale-[1.06]"
+                    />
+                  ) : null}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[linear-gradient(180deg,rgb(8_10_30/0)_35%,rgb(8_10_30/0.85))]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-0 bg-[linear-gradient(140deg,color-mix(in_oklab,var(--accent-from)_45%,transparent),color-mix(in_oklab,var(--accent-to)_35%,transparent))] mix-blend-soft-light transition-opacity duration-500",
+                      on ? "opacity-100" : "opacity-0 group-hover/album:opacity-70",
+                    )}
+                  />
+                  <span className="absolute top-3 left-3 rounded-full bg-[#0b1020]/70 px-2.5 py-1 font-mono text-[0.6875rem] font-medium tracking-wider text-white">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="mt-1 block text-[1rem] leading-snug font-semibold text-white">{a.title}</span>
-                </span>
-              </button>
-            </li>
+                  <span className="absolute inset-x-0 bottom-0 p-4">
+                    <span className="block text-[0.75rem] font-medium text-white/70">
+                      {a.year} · {a.photos.length} photos
+                    </span>
+                    <span className="mt-1 block text-[1rem] leading-snug font-semibold text-white">{a.title}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        {(["prev", "next"] as const).map((dir) => {
+          const hidden = dir === "prev" ? edge.start : edge.end;
+          return (
+            <button
+              key={dir}
+              type="button"
+              aria-label={dir === "prev" ? "Previous albums" : "Next albums"}
+              onClick={() => page(dir === "prev" ? -1 : 1)}
+              tabIndex={hidden ? -1 : 0}
+              className={cn(
+                "absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 place-items-center rounded-full border border-line bg-white/90 text-ink shadow-[0_10px_30px_-12px_rgb(30_30_90/0.45)] backdrop-blur transition-[opacity,transform] duration-300 hover:scale-105 sm:grid dark:border-white/10 dark:bg-[#141a2e]/90 dark:text-white",
+                dir === "prev" ? "-left-3 lg:-left-5" : "-right-3 lg:-right-5",
+                hidden && "pointer-events-none opacity-0",
+              )}
+            >
+              {dir === "prev" ? (
+                <ChevronLeft aria-hidden="true" className="size-5" />
+              ) : (
+                <ChevronRight aria-hidden="true" className="size-5" />
+              )}
+            </button>
           );
         })}
-      </ul>
+      </div>
 
       <div ref={sectionRef} className="mt-8 flex scroll-mt-28 items-center justify-between gap-4">
         <p className="text-sm text-fg-subtle" aria-live="polite">
