@@ -68,7 +68,7 @@ export function PageHero({ hero, visual }: { hero: Hero; visual?: ReactNode }) {
             priority
             sizes="(min-width: 1440px) 1440px, 100vw"
             quality={90}
-            className={cn("object-cover object-right", hero.imageDark && "dark:hidden")}
+            className={cn("object-cover object-right", hero.imageDark && "dark:hidden", hero.imageClass)}
             style={{ animation: "hero-art-in 1.4s var(--ease-out) both" }}
           />
           {hero.imageDark ? (
@@ -79,7 +79,7 @@ export function PageHero({ hero, visual }: { hero: Hero; visual?: ReactNode }) {
               priority
               sizes="(min-width: 1440px) 1440px, 100vw"
               quality={90}
-              className="hidden object-cover object-right dark:block"
+              className={cn("hidden object-cover object-right dark:block", hero.imageClass)}
               style={{ animation: "hero-art-in 1.4s var(--ease-out) both" }}
             />
           ) : null}

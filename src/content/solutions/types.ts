@@ -40,6 +40,8 @@ export type PageHero = {
   align?: "start" | "center";
   /** Backdrop only, 1280px and wider: move the artwork up (negative) or down, as a % of the hero height. */
   imageShiftY?: string;
+  /** Extra classes for the backdrop artwork itself, e.g. to scale it down on narrower desktops. */
+  imageClass?: string;
   /** false hides the breadcrumb trail above the eyebrow. */
   showCrumbs?: boolean;
   crumbs: Crumb[];

@@ -22,10 +22,15 @@ export default async function GalleryPage() {
           primary: { label: "Browse photos", href: "#photos" },
           secondary: { label: "Latest news", href: "/news" },
           crumbs: [{ label: "Home", href: "/" }, { label: "Media" }, { label: "Gallery" }],
-          // Photo-frames artwork (scripts/hero-art/render-gallery-art.html), blended into the page
-          image: { src: "/images/media/gallery-hero-frames2.webp", width: 2880, height: 1100, alt: "" },
-          imageDark: { src: "/images/media/gallery-hero-frames2-dark.webp", width: 2880, height: 1100, alt: "" },
+          // Five real Acestar event photos as floating cards (scripts/hero-art/build-gallery-hero-cards.py),
+          // kept in the same spot as the earlier artwork. Previous versions: gallery-hero-frames2 / gallery-hero-wall.
+          image: { src: "/images/media/gallery-hero-cards.webp", width: 2880, height: 1100, alt: "" },
+          imageDark: { src: "/images/media/gallery-hero-cards-dark.webp", width: 2880, height: 1100, alt: "" },
           imageFit: "backdrop",
+          // The art box is a fixed height on desktop, so the cards keep the same size at every width;
+          // scale them down on narrower desktops so they stay clear of the headline.
+          imageClass:
+            "origin-[97%_46%] lg:max-[70rem]:scale-[0.66] min-[70rem]:max-[80rem]:scale-[0.76] min-[80rem]:max-[87.5rem]:scale-[0.88]",
         }}
       />
 
