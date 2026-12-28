@@ -168,8 +168,8 @@ const language = (s) =>
   /[一-鿿]/.test(s)
     ? "zh"
     : /\b(pelajar|kerjasama|juara|kejohanan|menerima|menyampaikan|lancar|bakal|wakili|peluang|diperlukan|naib|johan|cemerlang|pekerjaan)\b/i.test(
-          s,
-        )
+      s,
+    )
       ? "ms"
       : "en";
 /** Strip tracking parameters the old site carried along. */
@@ -229,10 +229,10 @@ const CATEGORY = (title) =>
 const shout = (t) =>
   t === t.toUpperCase()
     ? t.charAt(0) +
-      t
-        .slice(1)
-        .toLowerCase()
-        .replace(/acestar/g, "Acestar")
+    t
+      .slice(1)
+      .toLowerCase()
+      .replace(/acestar/g, "Acestar")
     : t;
 
 /** Split an unbroken wall of text into readable paragraphs (~3 sentences, max ~650 chars). */
@@ -486,12 +486,6 @@ const ALBUMS = [
     year: "2020–2021",
     description: "Talks, launches and forums from the Creative Cloud Community and Acestar.",
     photos: [
-      [
-        "2021/11/CCC-Talk-Show-006-v3-2-people-photo-big-photo-small-font-v2-01.jpg",
-        "Creative Talk Show #6: How to turn crisis to opportunity",
-      ],
-      ["2021/11/IMG_9734.jpg", "Live-streamed talk with Tun Dr. Mahathir Mohamad"],
-      ["2021/11/IMG_9736.jpg", "Natalie Sit hosting the Creative Talk Show"],
       ["2021/11/20200220-ACA-Championship-Launching-508.jpg", "ACA Championship 2020 launch"],
       ["2021/11/SME22.jpg", "Speaking at the CEO Forum"],
     ],

@@ -213,7 +213,7 @@ export const offerings: Offering[] = [
   {
     key: "serve",
     eyebrow: "We serve",
-    title: "Creative Cloud Community",
+    title: "Launches & community",
     body: "A creative ecosystem connecting creative users and businesses to nurture talent and create jobs, home of the Micro-Credentials Education Summit and the national ACP & MOS championships.",
     cta: { label: "Visit creativecc.pro", href: "https://www.creativecc.pro/", external: true },
   },
