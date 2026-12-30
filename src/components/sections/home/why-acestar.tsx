@@ -13,7 +13,7 @@ export function WhyAcestar() {
     <>
       <section aria-labelledby="why-title" className="relative isolate overflow-hidden py-16 lg:py-24">
         {/* Soft lavender waves behind the band, as in the design */}
-        <div aria-hidden="true" className="art-frame -z-10">
+        <div aria-hidden="true" className="art-wash -z-10">
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 600"

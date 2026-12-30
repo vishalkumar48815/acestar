@@ -35,19 +35,20 @@ export function PageHero({ hero, visual }: { hero: Hero; visual?: ReactNode }) {
       {/* Soft brand glow behind the hero */}
       <div
         aria-hidden="true"
-        className="art-frame -z-10 bg-[radial-gradient(60%_70%_at_85%_10%,color-mix(in_oklab,var(--accent-to)_16%,transparent),transparent_70%),radial-gradient(50%_60%_at_5%_0%,color-mix(in_oklab,var(--accent-from)_12%,transparent),transparent_70%)]"
+        className="art-wash hero-wash -z-10"
       />
       {hero.image && fit === "backdrop" ? (
         /*
-         * Full-bleed hero artwork from the old site (subject on the right, open space on the left).
+         * Hero artwork from the old site (subject on the right, open space on the left). It stops growing at
+         * 90rem and its sides fade into the full-width colour wash above.
          * Phones: shown as a band at the top with the text below it. Desktop: behind the text.
          */
         <div
           aria-hidden="true"
           className={cn(
             "absolute left-1/2 -z-10 h-[min(80vw,26rem)] w-full max-w-[90rem] -translate-x-1/2 [mask-image:linear-gradient(180deg,#000_62%,transparent)] opacity-[var(--art-o)] lg:h-auto lg:[mask-image:linear-gradient(180deg,#000_82%,transparent)] dark:opacity-[calc(var(--art-o)*var(--art-dark))]",
-            /* Stops growing at 1440px; edges soften from 1440px, and from 1600px nothing shows outside the 80rem column */
-            "min-[90rem]:[mask-image:linear-gradient(180deg,#000_82%,transparent),linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] min-[90rem]:[mask-composite:intersect] min-[100rem]:[mask-image:linear-gradient(180deg,#000_82%,transparent),linear-gradient(90deg,transparent_5rem,#000_10rem,#000_calc(100%-10rem),transparent_calc(100%-5rem))]",
+            /* From 1440px the sides fade too (into the wash), over 10rem from 1600px */
+            "min-[90rem]:[mask-image:linear-gradient(180deg,#000_82%,transparent),linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] min-[90rem]:[mask-composite:intersect] min-[100rem]:[mask-image:linear-gradient(180deg,#000_82%,transparent),linear-gradient(90deg,transparent,#000_10rem,#000_calc(100%-10rem),transparent)]",
             /* Header is 62px tall on phones, 78px from lg up */
             hero.imageBelowHeader ? "top-[3.875rem] lg:top-[4.875rem] lg:bottom-0" : "top-0 lg:inset-y-0",
             /* imageShiftY (wide screens): move the whole fading frame, so its bottom still fades out */

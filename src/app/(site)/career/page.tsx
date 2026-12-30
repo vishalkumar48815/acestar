@@ -298,7 +298,7 @@ export default function CareersPage() {
         aria-label="Your next chapter"
         className="relative isolate overflow-hidden pt-16 pb-20 lg:pt-20 lg:pb-28"
       >
-        <div aria-hidden="true" className="art-frame -z-10">
+        <div aria-hidden="true" className="art-wash -z-10">
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 420"

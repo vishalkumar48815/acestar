@@ -137,6 +137,18 @@
     }
   }
 
+  /*
+   * Large monitors: from 1600px wide, the whole rem-based layout (text, spacing, cards and the
+   * 80rem page container) scales with the screen, so pages fill big displays instead of sitting
+   * in a 1280px column. 1vw = 16px at 1600px, 19.2px at 1920px, 25.6px at 2560px, capped at 32px (3200px and up, e.g. 4K).
+   * Breakpoints are unaffected: media queries in rem always use the browser's 16px default.
+   */
+  @media (width >= 100rem) {
+    html {
+      font-size: clamp(100%, 1vw, 200%);
+    }
+  }
+
   body {
     background: var(--bg);
     color: var(--fg);
@@ -275,10 +287,21 @@ html.lenis body {
 }
 
 /*
- * Decorative artwork stops growing at 90rem (1440px): the 80rem content column plus a small margin.
- * On wide screens or when the browser is zoomed out it stays with the content, and its faded sides
- * end right at the content column's edges. Up to 1440px wide nothing changes (90rem cap).
+ * Two layers for decorative backgrounds:
+ *
+ * .art-wash   colour only (gradients, glows, waves): always the full width of the screen, so the
+ *             background reaches both edges on large monitors.
+ * .art-frame  artwork and images: stops growing at 90rem (scaled with the root font size on big
+ *             screens) and stays centred beside the content; its sides fade into the wash.
  */
+.art-wash {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
 .art-frame {
   position: absolute;
   inset-block: 0;
@@ -296,11 +319,21 @@ html.lenis body {
   }
 }
 
-/* Wider screens / zoomed out: nothing shows outside the 80rem content column; fades in over 5rem */
+/* Wider screens / zoomed out: the artwork fades out over its outer 10rem into the wash behind it */
 @media (width >= 100rem) {
   .art-frame {
-    mask-image: linear-gradient(90deg, transparent 5rem, #000 10rem, #000 calc(100% - 10rem), transparent calc(100% - 5rem));
+    mask-image: linear-gradient(90deg, transparent, #000 10rem, #000 calc(100% - 10rem), transparent);
   }
+}
+
+/*
+ * Balanced full-width hero wash: a blue glow on the left and a violet glow on the right, so both
+ * sides of a wide screen carry colour (sizes are % of the screen, so it scales with any width).
+ */
+.hero-wash {
+  background:
+    radial-gradient(42% 90% at 0% 30%, color-mix(in oklab, var(--accent-from) 13%, transparent), transparent 72%),
+    radial-gradient(48% 95% at 100% 18%, color-mix(in oklab, var(--accent-to) 17%, transparent), transparent 72%);
 }
 
 /* Plain colour behind the home hero artwork, visible beyond its frame */

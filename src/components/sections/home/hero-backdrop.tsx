@@ -112,8 +112,8 @@ export function HeroBackdrop() {
       aria-hidden="true"
       className="hero-fill pointer-events-none absolute inset-0 -z-20 overflow-hidden"
     >
-      {/* Artwork stops growing at 1440px and stays centred, so on very wide screens (or when zoomed out)
-          it keeps its place beside the headline; the edges fade into the plain background colour. */}
+      {/* Full-width colour wash; the artwork itself stops growing at 90rem and fades into it. */}
+      <div className="art-wash hero-wash" />
       <div className="art-frame">
         <div
           ref={layerRef}

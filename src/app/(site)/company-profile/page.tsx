@@ -222,7 +222,7 @@ export default function CompanyProfilePage() {
             <p className="mt-6 font-semibold text-ink">{promise.closing}</p>
           </div>
         </div>
-        <div aria-hidden="true" className="art-frame -z-10">
+        <div aria-hidden="true" className="art-wash -z-10">
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 220"
