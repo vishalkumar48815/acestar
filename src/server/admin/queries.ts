@@ -8,7 +8,7 @@ import { getDb, schema } from "@/server/db";
  * fresh data (no cache) and returns plain objects shaped for the admin screens.
  */
 
-const { pressItems, blogPosts, albums, galleryPhotos, mediaAssets } = schema;
+const { pressItems, blogPosts, albums, galleryPhotos, mediaAssets, trainingSessions } = schema;
 
 export const PAGE_SIZE = 20;
 
@@ -23,7 +23,7 @@ const pageOf = (p?: number) => Math.max(1, Math.floor(p ?? 1) || 1);
 export async function getDashboard() {
   await requireAdmin();
   const db = getDb();
-  const statusCounts = (table: typeof pressItems | typeof blogPosts | typeof albums) =>
+  const statusCounts = (table: typeof pressItems | typeof blogPosts | typeof albums | typeof trainingSessions) =>
     db
       .select({ status: table.status, n: count() })
       .from(table)
@@ -33,16 +33,17 @@ export async function getDashboard() {
         draft: rows.find((r) => r.status === "draft")?.n ?? 0,
       }));
 
-  const [press, blog, gallery, photos, recent] = await Promise.all([
+  const [press, blog, gallery, training, photos, recent] = await Promise.all([
     statusCounts(pressItems),
     statusCounts(blogPosts),
     statusCounts(albums),
+    statusCounts(trainingSessions),
     db
       .select({ n: count() })
       .from(galleryPhotos)
       .then(([r]) => r.n),
     db.execute<{
-      kind: "news" | "blog" | "gallery";
+      kind: "news" | "blog" | "gallery" | "training";
       id: string;
       title: string;
       status: Status;
@@ -53,10 +54,12 @@ export async function getDashboard() {
       (select 'blog', id, title, status, updated_at from blog_posts order by updated_at desc limit 6)
       union all
       (select 'gallery', id, title, status, updated_at from albums order by updated_at desc limit 6)
+      union all
+      (select 'training', id, title, status, updated_at from training_sessions order by updated_at desc limit 6)
       order by updated_at desc limit 8
     `),
   ]);
-  return { press, blog, gallery, photos, recent: [...recent] };
+  return { press, blog, gallery, training, photos, recent: [...recent] };
 }
 
 /* ---------------------------------------------------------------- news */
@@ -209,6 +212,53 @@ export async function getAlbumForEdit(id: string) {
       },
     },
   });
+}
+
+/* ---------------------------------------------------------------- training */
+
+/** All sessions, upcoming first (soonest at the top), then past ones (most recent first). */
+export async function listTraining({ q, status, page }: ListParams) {
+  await requireAdmin();
+  const where: SQL[] = [];
+  const s = asStatus(status);
+  if (s) where.push(eq(trainingSessions.status, s));
+  if (q?.trim())
+    where.push(or(ilike(trainingSessions.title, like(q.trim())), ilike(trainingSessions.location, like(q.trim())))!);
+  const filter = where.length ? and(...where) : undefined;
+  const current = pageOf(page);
+  const lastDay = sql`coalesce(${trainingSessions.endsOn}, ${trainingSessions.startsOn})`;
+
+  const db = getDb();
+  const [rows, [{ total }]] = await Promise.all([
+    db
+      .select({
+        id: trainingSessions.id,
+        title: trainingSessions.title,
+        startsOn: trainingSessions.startsOn,
+        endsOn: trainingSessions.endsOn,
+        location: trainingSessions.location,
+        hrdClaimable: trainingSessions.hrdClaimable,
+        status: trainingSessions.status,
+        past: sql<boolean>`${lastDay} < current_date`,
+      })
+      .from(trainingSessions)
+      .where(filter)
+      .orderBy(
+        sql`${lastDay} < current_date`,
+        sql`case when ${lastDay} < current_date then null else ${trainingSessions.startsOn} end asc nulls last`,
+        desc(trainingSessions.startsOn),
+      )
+      .limit(PAGE_SIZE)
+      .offset((current - 1) * PAGE_SIZE),
+    db.select({ total: count() }).from(trainingSessions).where(filter),
+  ]);
+  return { rows, total, page: current, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) };
+}
+
+export async function getTrainingForEdit(id: string) {
+  await requireAdmin();
+  if (!isUuid(id)) return undefined;
+  return getDb().query.trainingSessions.findFirst({ where: eq(trainingSessions.id, id) });
 }
 
 export const isUuid = (v: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);

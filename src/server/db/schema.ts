@@ -166,6 +166,37 @@ export const galleryPhotos = pgTable(
   ],
 );
 
+/* ---------------------------------------------------------------- training (upcoming sessions) */
+
+/**
+ * "Upcoming Training" cards on /solutions/training-certification. Edited in /admin/training.
+ * A published session shows until its last day (endsOn, or startsOn for one-day sessions) has passed.
+ */
+export const trainingSessions = pgTable(
+  "training_sessions",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    title: text().notNull(),
+    startsOn: date({ mode: "string" }).notNull(),
+    /** Last day of a multi-day course; null for one-day sessions. */
+    endsOn: date({ mode: "string" }),
+    /** Optional time or format shown next to the date, e.g. "9am to 5pm" or "Online". */
+    schedule: text().notNull().default(""),
+    location: text().notNull().default(""),
+    description: text().notNull().default(""),
+    /** Shows the "HRD Corp Claimable" label. Only tick for courses confirmed as eligible. */
+    hrdClaimable: boolean().notNull().default(false),
+    /** Button text: "Register Interest", "Enquire Now" or "Enrol Now". */
+    ctaLabel: text().notNull().default("Register Interest"),
+    status: publishStatus().notNull().default("draft"),
+    ...timestamps,
+  },
+  (t) => [
+    index("training_sessions_status_starts_on_idx").on(t.status, t.startsOn),
+    check("training_sessions_dates_ordered", sql`${t.endsOn} is null or ${t.endsOn} >= ${t.startsOn}`),
+  ],
+);
+
 /* ---------------------------------------------------------------- admin */
 
 /** Login attempts, for brute-force throttling (per IP, rolling window). Safe to prune rows older than a day. */
@@ -209,3 +240,4 @@ export type PressItemRow = typeof pressItems.$inferSelect;
 export type BlogPostRow = typeof blogPosts.$inferSelect;
 export type AlbumRow = typeof albums.$inferSelect;
 export type GalleryPhotoRow = typeof galleryPhotos.$inferSelect;
+export type TrainingSessionRow = typeof trainingSessions.$inferSelect;

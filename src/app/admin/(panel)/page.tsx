@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { button, Card, formatDay, NoDatabase, PageHeader, StatusBadge } from "@/components/admin/ui";
-import { ArrowRight, Images, Newspaper, PenLine, Plus } from "@/components/ui/icons";
+import { ArrowRight, GraduationCap, Images, Newspaper, PenLine, Plus } from "@/components/ui/icons";
 import { getDashboard } from "@/server/admin/queries";
 import { hasDatabase } from "@/server/db";
 import { storageDriver } from "@/server/storage";
@@ -13,6 +13,7 @@ const sections = {
   news: { label: "News", href: "/admin/news", icon: Newspaper, unit: "stories" },
   blog: { label: "Blog", href: "/admin/blog", icon: PenLine, unit: "posts" },
   gallery: { label: "Gallery", href: "/admin/gallery", icon: Images, unit: "albums" },
+  training: { label: "Training", href: "/admin/training", icon: GraduationCap, unit: "sessions" },
 } as const;
 
 export default async function DashboardPage() {
@@ -25,7 +26,7 @@ export default async function DashboardPage() {
     );
   }
   const data = await getDashboard();
-  const counts = { news: data.press, blog: data.blog, gallery: data.gallery };
+  const counts = { news: data.press, blog: data.blog, gallery: data.gallery, training: data.training };
 
   return (
     <>
@@ -48,7 +49,7 @@ export default async function DashboardPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {(Object.keys(sections) as Array<keyof typeof sections>).map((key) => {
           const s = sections[key];
           const c = counts[key];
@@ -117,6 +118,10 @@ export default async function DashboardPage() {
             </li>
             <li>
               <strong className="text-ink">Gallery</strong>: drag photos to reorder, and pick the cover with the star.
+            </li>
+            <li>
+              <strong className="text-ink">Training</strong>: published sessions show under Upcoming Training and
+              disappear by themselves after their last day.
             </li>
             <li>
               <strong className="text-ink">Images</strong> are resized and optimised automatically.

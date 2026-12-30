@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useState } from "react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { ArrowUpRight, Images, LayoutGrid, LogOut, Menu, Newspaper, PenLine, X } from "@/components/ui/icons";
+import { ArrowUpRight, GraduationCap, Images, LayoutGrid, LogOut, Menu, Newspaper, PenLine, X } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 import { logout } from "@/server/admin/actions/auth";
@@ -14,6 +14,7 @@ const nav = [
   { href: "/admin/news", label: "News", icon: Newspaper },
   { href: "/admin/blog", label: "Blog", icon: PenLine },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
+  { href: "/admin/training", label: "Training", icon: GraduationCap },
 ] as const;
 
 export function AdminShell({ email, children }: { email: string; children: ReactNode }) {

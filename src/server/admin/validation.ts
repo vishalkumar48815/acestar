@@ -70,6 +70,29 @@ export const albumSchema = z.object({
   status,
 });
 
+export const trainingCtaLabels = ["Register Interest", "Enquire Now", "Enrol Now"] as const;
+
+export const trainingSchema = z
+  .object({
+    title: trimmed(160, "Course title"),
+    startsOn: isoDate,
+    endsOn: z
+      .string()
+      .trim()
+      .transform((v) => v || null)
+      .pipe(isoDate.nullable()),
+    schedule: optionalText(80),
+    location: optionalText(120),
+    description: trimmed(400, "Short description").transform(lf),
+    hrdClaimable: checkbox,
+    ctaLabel: z.enum(trainingCtaLabels),
+    status,
+  })
+  .refine((d) => !d.endsOn || d.endsOn >= d.startsOn, {
+    path: ["endsOn"],
+    message: "The end date can't be before the start date.",
+  });
+
 export function invalid(error: z.ZodError): FormState {
   return {
     status: "error",

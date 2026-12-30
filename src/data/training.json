@@ -1,0 +1,38 @@
+{
+  "_note": "Sample Upcoming Training cards, shown only in development before the database table exists. Real sessions are managed in /admin/training.",
+  "sessions": [
+    {
+      "id": "sample-copilot",
+      "title": "Microsoft 365 Copilot for Business Productivity",
+      "startsOn": "2027-01-21",
+      "endsOn": null,
+      "schedule": "9am to 5pm",
+      "location": "Bangsar South, Kuala Lumpur",
+      "description": "Hands-on workshop on using Copilot in Word, Excel, Outlook and Teams for everyday work.",
+      "hrdClaimable": true,
+      "ctaLabel": "Register Interest"
+    },
+    {
+      "id": "sample-genai",
+      "title": "Generative AI Foundations: Training and Certification",
+      "startsOn": "2027-02-09",
+      "endsOn": "2027-02-10",
+      "schedule": "2 days",
+      "location": "Online",
+      "description": "Core generative AI concepts and responsible use, ending with the certification exam.",
+      "hrdClaimable": false,
+      "ctaLabel": "Enquire Now"
+    },
+    {
+      "id": "sample-acp",
+      "title": "Adobe Certified Professional: Photoshop Exam Preparation",
+      "startsOn": "2027-03-04",
+      "endsOn": null,
+      "schedule": "9am to 5pm",
+      "location": "Bangsar South, Kuala Lumpur",
+      "description": "Exam-focused practice for the ACP Visual Design using Adobe Photoshop credential.",
+      "hrdClaimable": true,
+      "ctaLabel": "Register Interest"
+    }
+  ]
+}

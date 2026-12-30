@@ -20,7 +20,7 @@ export default function LoginPage() {
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
           <Logo className="h-9 w-auto" priority />
           <h1 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">Admin sign in</h1>
-          <p className="text-sm text-fg-muted">Manage news, blog posts and the gallery.</p>
+          <p className="text-sm text-fg-muted">Manage news, blog posts, the gallery and training dates.</p>
         </div>
         <div className="rounded-3xl border border-white/80 bg-white/85 p-6 shadow-[0_30px_60px_-30px_rgb(40_40_120/0.45)] sm:p-8 dark:border-white/10 dark:bg-white/[0.04]">
           <Suspense>

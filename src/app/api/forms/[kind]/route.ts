@@ -2,10 +2,10 @@ import { NextResponse, type NextRequest } from "next/server";
 import { enquirySolutions } from "@/content/solutions/enquiry";
 import { EMAIL_RE, MAX_CV_BYTES, PHONE_RE } from "@/lib/forms";
 import { type Attachment, emailConfigured, sendMail } from "@/server/email/send";
-import { careersEmail, contactEmail, enquiryEmail } from "@/server/email/templates";
+import { careersEmail, contactEmail, enquiryEmail, trainingEmail } from "@/server/email/templates";
 
 /*
- * POST /api/forms/<kind>/  (contact | careers | enquiry)
+ * POST /api/forms/<kind>/  (contact | careers | enquiry | training)
  * Receives the website forms as multipart/form-data and emails them to the team (Twilio Email API, see src/server/email/send.ts).
  * Tech Support is not handled here (it will go to Zoho Desk).
  */
@@ -37,7 +37,8 @@ const field = (data: FormData, name: string, max = 200) =>
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ kind: string }> }) {
   const { kind } = await params;
-  if (kind !== "contact" && kind !== "careers" && kind !== "enquiry") return fail(404, "Unknown form.");
+  if (kind !== "contact" && kind !== "careers" && kind !== "enquiry" && kind !== "training")
+    return fail(404, "Unknown form.");
 
   // Only accept posts from this site.
   const origin = request.headers.get("origin");
@@ -118,6 +119,16 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         message: field(data, "message", 5000),
       });
       await sendMail(mail);
+    }
+
+    if (kind === "training") {
+      const name = field(data, "name", 120);
+      const company = field(data, "company", 160);
+      const interest = field(data, "interestLabel", 200) || field(data, "interest", 120);
+      if (name.length < 2 || company.length < 2 || !interest) return fail(400, "Please fill in all required fields.");
+      const mail = trainingEmail({ interest, name, company, email, phone, message: field(data, "message", 5000) });
+      // The designated training sales contact, if set; otherwise the usual inbox.
+      await sendMail({ ...mail, to: process.env.FORMS_TRAINING_EMAIL_TO });
     }
   } catch (error) {
     console.error(`[forms/${kind}]`, error);

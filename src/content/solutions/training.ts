@@ -10,37 +10,34 @@ export const hero: PageHero = {
   title: "Professional Training & Certification in Malaysia.",
   accent: "in Malaysia.",
   lead: "Technology is evolving rapidly, and workforce skills must evolve with it. Acestar helps working adults, corporate teams, educators and emerging professionals build practical skills and validate them with recognized credentials.",
-  primary: { label: "Explore Training and Certification", href: "/contact-acestarian/" },
-  secondary: { label: "Our certifications", href: "#certifications" },
+  primary: { label: "Enquire Now", href: "#enquire" },
+  secondary: { label: "View Training", href: "#training" },
   image: { src: "/images/solutions/training-certification-hero-img.webp", width: 1703, height: 923, alt: "" },
   imageFit: "backdrop",
   imageBelowHeader: true,
   crumbs: [{ label: "Home", href: "/" }, { label: "Solutions" }, { label: "Training & Certification" }],
-  chips: ["Certiport", "ACP", "MOS", "ACU", "App Development with Swift", "ESB"],
+  chips: ["Certiport", "Adobe", "Microsoft", "Autodesk", "Unity", "AI certifications"],
 };
 
 export const brief: SolutionBrief = {
   meta: {
-    title: "Professional IT Training and Certiport Certification Malaysia",
+    title: "Professional Training & Certification in Malaysia",
     description:
-      "Industry-recognized training and certification in Malaysia: Adobe Certified Professional, Microsoft Office Specialist, Autodesk Certified User, Swift, ESB, Copilot and generative AI training from Acestar, a Certiport solution provider.",
+      "Certiport certification and corporate training in Malaysia: Adobe Certified Professional, Microsoft Office Specialist, Autodesk, Unity and AI certifications, with HRD Corp claimable training from Acestar.",
     keywords: [
-      "Certiport Malaysia",
-      "professional IT certification Malaysia",
-      "corporate IT training Malaysia",
+      "AI training Malaysia",
+      "Certiport certification Malaysia",
+      "Microsoft certification Malaysia",
+      "Adobe certification Malaysia",
+      "corporate training Malaysia",
+      "HRD Corp claimable training",
       "Adobe Certified Professional Malaysia",
       "Microsoft Office Specialist Malaysia",
       "Autodesk Certified User Malaysia",
-      "Microsoft Copilot training Malaysia",
-      "generative AI training Malaysia",
-      "Swift certification Malaysia",
-      "Entrepreneurship and Small Business certification",
-      "Certiport Authorized Testing Center Malaysia",
-      "CATC setup Malaysia",
-      "industry certification for universities Malaysia",
-      "graduate employability certification",
-      "professional micro-credentials Malaysia",
-      "HRD Corp claimable IT training Malaysia",
+      "Unity Certified User Malaysia",
+      "Generative AI Foundations certification",
+      "Microsoft Azure AI Fundamentals AI-900 Malaysia",
+      "Microsoft 365 Copilot training Malaysia",
     ],
   },
   overview: {
@@ -98,7 +95,7 @@ export const brief: SolutionBrief = {
     eyebrow: "Invest in your people",
     title: "Invest in Skills That Matter",
     body: "Equip your workforce with practical technology competencies and industry-recognized professional certification.",
-    cta: { label: "Explore Training and Certification", href: "/contact-acestarian/" },
+    cta: { label: "Talk to Our Training Team", href: "#enquire" },
   },
 };
 
@@ -148,74 +145,348 @@ export const audiences = {
   ],
 } as const;
 
-/** Certification portfolio as badge tiles (programmes and descriptions from the brief). */
-export const badges = {
-  eyebrow: "Our professional certification portfolio",
+/* ----------------------------------------------------------------------------------------------
+ * ASSB "Website edits" brief (30 Dec 2026): Certifications → Training → Brands & Partners →
+ * one enquiry form. One-line descriptions below are drafts awaiting the client's approval.
+ * --------------------------------------------------------------------------------------------- */
+
+type Logo = { src: string; width: number; height: number };
+
+const L = {
+  acpWide: { src: "/images/pages/training/logos/adobe-acp.webp", width: 1000, height: 197 },
+  mos: { src: "/images/pages/training/badges/mos.webp", width: 224, height: 49 },
+  acu: { src: "/images/pages/training/logos/autodesk-acu.webp", width: 889, height: 264 },
+  unity: { src: "/images/pages/training/logos/unity.webp", width: 1000, height: 404 },
+  genai: { src: "/images/pages/training/logos/genai-foundations.webp", width: 663, height: 312 },
+  its: { src: "/images/pages/training/logos/its.webp", width: 1000, height: 544 },
+  microsoft: { src: "/images/pages/training/logos/microsoft.webp", width: 1000, height: 258 },
+  certiport: { src: "/images/pages/training/logos/certiport-pearson.webp", width: 1000, height: 283 },
+  cisco: { src: "/images/pages/training/logos/cisco-ccst.webp", width: 582, height: 322 },
+  intuit: { src: "/images/pages/training/logos/intuit.webp", width: 930, height: 237 },
+  swift: { src: "/images/pages/training/badges/swift.webp", width: 256, height: 250 },
+  esb: { src: "/images/pages/training/badges/esb.webp", width: 168, height: 109 },
+  openai: { src: "/images/partners/ai/openai.svg", width: 48, height: 48 },
+  claude: { src: "/images/partners/ai/claude.svg", width: 48, height: 48 },
+} satisfies Record<string, Logo>;
+
+export type Certification = {
+  /** Used for "#enquire-<key>" links that pre-select the programme in the enquiry form. */
+  key: string;
+  name: string;
+  detail: string;
+  logo?: Logo;
+  /** Shown instead of "Enquire Now": the programme isn't open yet. */
+  comingSoon?: string;
+};
+
+export const certifications = {
+  eyebrow: "Featured certifications",
   title: "Globally recognized technology credentials.",
-  body: "Industry-recognized certification pathways, plus practical AI training for professionals and teams.",
-  items: [
+  body: "Industry-recognized certifications from Adobe, Microsoft, Autodesk and Unity, delivered by an established Certiport solution provider in Malaysia.",
+  core: {
+    title: "Core certification programmes",
+    items: [
+      {
+        key: "acp",
+        name: "Adobe Certified Professional (ACP)",
+        detail: "Validate professional skills in Photoshop, Illustrator, Premiere Pro and other Adobe creative apps.",
+        logo: L.acpWide,
+      },
+      {
+        key: "mos",
+        name: "Microsoft Office Specialist (MOS)",
+        detail: "Prove workplace proficiency in Word, Excel, PowerPoint and Outlook.",
+        logo: L.microsoft,
+      },
+      {
+        key: "acu",
+        name: "Autodesk Certified User (ACU)",
+        detail: "Build and validate foundational skills in AutoCAD, Revit, Fusion and other Autodesk design tools.",
+        logo: L.acu,
+      },
+      {
+        key: "ucu",
+        name: "Unity Certified User (UCU)",
+        detail: "An entry-level credential in real-time 3D, game development and interactive design with Unity.",
+        logo: L.unity,
+      },
+    ] satisfies Certification[],
+  },
+  ai: {
+    title: "AI certification highlights",
+    body: "Practical, recognized AI credentials for individuals, teams and leaders.",
+    items: [
+      {
+        key: "genai-foundations",
+        name: "Generative AI Foundations",
+        detail: "Core generative AI concepts, effective prompting and responsible use, for any role.",
+        logo: L.genai,
+      },
+      {
+        key: "its-ai",
+        name: "Information Technology Specialist – Artificial Intelligence",
+        detail: "Validates foundational knowledge of AI concepts, machine learning and ethical AI.",
+        logo: L.its,
+      },
+      {
+        key: "ai-900",
+        name: "Microsoft Azure AI Fundamentals (AI-900 / AI-901)",
+        detail: "Foundational AI and machine learning concepts, and the Azure AI services built on them.",
+        logo: L.microsoft,
+      },
+      {
+        key: "ab-900",
+        name: "Microsoft 365 Copilot and Agent Administration Fundamentals (AB-900)",
+        detail: "Core skills to set up, manage and secure Microsoft 365 Copilot and agents.",
+        logo: L.microsoft,
+      },
+      {
+        key: "acp-firefly",
+        name: "Adobe Certified Professional – AI with Adobe Firefly",
+        detail: "Validates creative skills with Adobe Firefly generative AI.",
+        logo: L.acpWide,
+      },
+      {
+        key: "ab-730",
+        name: "Microsoft AI Business Professional (AB-730)",
+        detail: "Apply AI and Copilot to improve everyday business work and decisions.",
+        logo: L.microsoft,
+        comingSoon: "Coming end February 2027",
+      },
+      {
+        key: "ab-731",
+        name: "Microsoft AI Transformation Leader (AB-731)",
+        detail: "Lead AI adoption and transformation strategy across your organization.",
+        logo: L.microsoft,
+        comingSoon: "Coming end February 2027",
+      },
+    ] satisfies Certification[],
+  },
+  viewAll: {
+    title: "Looking for another programme?",
+    body: "See every certification pathway we offer.",
+    cta: { label: "View All Certifications", href: "/solutions/training-certification/certifications/" },
+  },
+};
+
+/** Further pathways, listed on the "All certifications" page only. */
+export const morePathways: Certification[] = [
+  {
+    key: "swift",
+    name: "App Development with Swift",
+    detail: "Coding and app development skills with Apple's Swift programming language.",
+    logo: L.swift,
+  },
+  {
+    key: "esb",
+    name: "Entrepreneurship and Small Business (ESB)",
+    detail: "Essential business knowledge, entrepreneurial thinking and small business management.",
+    logo: L.esb,
+  },
+  {
+    key: "its",
+    name: "Information Technology Specialist (ITS)",
+    detail: "Entry-level IT credentials in areas such as networking, cybersecurity, databases and Python.",
+    logo: L.its,
+  },
+  {
+    key: "cisco",
+    name: "Cisco Certified Support Technician (CCST)",
+    detail: "Entry-level Cisco credentials in networking, cybersecurity and IT support.",
+    logo: L.cisco,
+  },
+  {
+    key: "ic3",
+    name: "IC3 Digital Literacy",
+    detail: "Digital literacy covering computing fundamentals, key applications and working online.",
+  },
+  {
+    key: "intuit",
+    name: "Intuit",
+    detail: "Bookkeeping and QuickBooks credentials for finance and small business roles.",
+    logo: L.intuit,
+  },
+  {
+    key: "pmi",
+    name: "Project Management Institute (PMI)",
+    detail: "Entry-level project management credentials, including PMI Project Management Ready.",
+  },
+  {
+    key: "meta",
+    name: "Meta",
+    detail: "Digital marketing and social media credentials from Meta.",
+  },
+];
+
+export const allCertificationsPage = {
+  meta: {
+    title: "All Certifications: Certiport Certification Malaysia",
+    description:
+      "Every certification pathway offered by Acestar in Malaysia: Adobe, Microsoft, Autodesk, Unity, AI certifications, ITS, Cisco, IC3, Intuit, PMI, Meta and more.",
+  },
+  hero: {
+    eyebrow: "Certification catalogue",
+    title: "All certifications.",
+    accent: "certifications.",
+    lead: "Every certification pathway we offer, from creative and productivity credentials to AI, IT and business. Not sure which one fits? Our training team can help.",
+    primary: { label: "Talk to Our Training Team", href: "/solutions/training-certification/#enquire" },
+    secondary: { label: "View Training", href: "/solutions/training-certification/#training" },
+    align: "center",
+    crumbs: [
+      { label: "Home", href: "/" },
+      { label: "Solutions" },
+      { label: "Training & Certification", href: "/solutions/training-certification/" },
+      { label: "All certifications" },
+    ],
+  } satisfies PageHero,
+  more: {
+    title: "More certification pathways",
+    body: "IT, digital literacy, business and project management credentials.",
+  },
+};
+
+/* ---------- 02 Training programmes ---------- */
+
+/** One "Upcoming Training" card, managed in /admin/training. */
+export type TrainingSession = {
+  id: string;
+  title: string;
+  startsOn: string;
+  endsOn: string | null;
+  schedule: string;
+  location: string;
+  description: string;
+  hrdClaimable: boolean;
+  ctaLabel: string;
+};
+
+export const training = {
+  eyebrow: "Training programmes",
+  title: "Corporate and AI training in Malaysia.",
+  body: "Instructor-led training that prepares your people for real work and for certification.",
+  upcoming: {
+    title: "Upcoming training",
+    empty: {
+      title: "New dates are being scheduled.",
+      body: "Register your interest and we'll let you know as soon as the next intake opens.",
+    },
+  },
+  hrd: {
+    label: "HRD Corp Claimable",
+    disclaimer:
+      "Courses marked HRD Corp Claimable may be claimed under HRD Corp schemes, subject to HRD Corp's terms and approval and your organization's eligibility. Please check with our team before registering.",
+  },
+  ctas: {
+    primary: { label: "Enquire About Training", href: "#enquire-corporate-training" },
+    secondary: { label: "Register Interest", href: "#enquire" },
+  },
+  photosTitle: "Inside our training sessions",
+  /** Real Acestar sessions from the gallery. Replace with the client's chosen training photos. */
+  photos: [
     {
-      code: "ACP",
-      name: "Adobe Certified Professional",
-      detail: "Photoshop, Illustrator, Premiere Pro and more",
-      tag: "Certification",
-      from: "#ff5f6d",
-      to: "#c9184a",
+      src: "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-088.webp",
+      width: 2560,
+      height: 1707,
+      alt: "Students in an Acestar certification class at APU",
     },
     {
-      code: "MOS",
-      name: "Microsoft Office Specialist",
-      detail: "Word, Excel and PowerPoint",
-      tag: "Certification",
-      from: "#22b8e6",
-      to: "#1468c4",
+      src: "/images/media/gallery/edu-event-2025/edu-event-2025-n04.webp",
+      width: 2560,
+      height: 1707,
+      alt: "Educators working on laptops during an Acestar hands-on workshop",
     },
     {
-      code: "ACU",
-      name: "Autodesk Certified User",
-      detail: "Autodesk design and engineering applications",
-      tag: "Certification",
-      from: "#3ccfb0",
-      to: "#0b7f92",
+      src: "/images/media/gallery/edu-event-2025/edu-event-2025-n05.webp",
+      width: 2560,
+      height: 1707,
+      alt: "Participants practising creative software skills at an Acestar training session",
     },
     {
-      code: "Swift",
-      name: "App Development with Swift",
-      detail: "Coding and app development with Swift",
-      tag: "Certification",
-      from: "#ffb35c",
-      to: "#f0607d",
-    },
-    {
-      code: "ESB",
-      name: "Entrepreneurship and Small Business",
-      detail: "Business knowledge and entrepreneurial thinking",
-      tag: "Certification",
-      from: "#7b5cf5",
-      to: "#3b2bb5",
-    },
-    {
-      code: "AI",
-      name: "Microsoft Copilot and AI Productivity",
-      detail: "Practical AI skills for workplace productivity",
-      tag: "Training",
-      from: "#3b63f3",
-      to: "#a24df0",
-    },
-    {
-      code: "GenAI",
-      name: "Generative AI",
-      detail: "Concepts, applications and responsible use",
-      tag: "Training",
-      from: "#e2589d",
-      to: "#a24df0",
+      src: "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-090.webp",
+      width: 2560,
+      height: 1707,
+      alt: "Class group photo after an Acestar live certification test",
     },
   ],
-  helper: {
-    title: "Not sure which pathway fits?",
-    body: "Talk to our training team.",
-    cta: { label: "Talk to us", href: "/contact-acestarian/" },
+};
+
+/** Photos beside "Why Choose Acestar?" (replaces the certificate illustration). */
+export const valuePhotos = [
+  {
+    src: "/images/media/gallery/edu-event-2025/edu-event-2025-n03.webp",
+    width: 2560,
+    height: 1707,
+    alt: "Educators at an Acestar hands-on training session",
   },
+  {
+    src: "/images/media/gallery/ai-powered-2026/ai-powered-2026-020.webp",
+    width: 2560,
+    height: 1708,
+    alt: "Acestar presentation on globally recognized industry certifications",
+  },
+  {
+    src: "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-089.webp",
+    width: 2560,
+    height: 1707,
+    alt: "Students smiling during an Acestar certification class",
+  },
+];
+
+/* ---------- 03 Certification brands & partners ---------- */
+
+export type Brand = { name: string; logo?: Logo; note?: string };
+
+export const brands = {
+  eyebrow: "Certification brands & partners",
+  title: "Credentials from the names employers know.",
+  body: "Acestar delivers certification programmes from leading technology and industry brands through Certiport, a Pearson VUE business.",
+  priority: [
+    { name: "Adobe", logo: L.acpWide },
+    { name: "Microsoft", logo: L.microsoft },
+    { name: "Autodesk", logo: L.acu },
+    { name: "Unity", logo: L.unity },
+    { name: "Cisco", logo: L.cisco },
+    { name: "App Development with Swift", logo: L.swift },
+    { name: "Information Technology Specialist", logo: L.its },
+    { name: "Pearson" },
+    { name: "Project Management Institute (PMI)" },
+    { name: "Meta" },
+    { name: "Certiport", logo: L.certiport },
+  ] satisfies Brand[],
+  additionalTitle: "Also available",
+  additional: [
+    { name: "Intuit", logo: L.intuit },
+    { name: "IC3 Digital Literacy" },
+    { name: "Entrepreneurship and Small Business (ESB)", logo: L.esb },
+  ] satisfies Brand[],
+  ai: {
+    title: "New AI partners",
+    body: "Acestar has newly signed partnerships with OpenAI and Anthropic. Certifications are planned for 2027 and subject to confirmation; they are not yet available.",
+    label: "Planned for 2027",
+    items: [
+      { name: "OpenAI (ChatGPT)", logo: L.openai },
+      { name: "Anthropic (Claude)", logo: L.claude },
+    ] satisfies Brand[],
+  },
+};
+
+/* ---------- 04 Enquiry & lead capture ---------- */
+
+export const enquiry = {
+  eyebrow: "Invest in your people",
+  title: "Talk to Our Training Team",
+  body: "Tell us which training or certification you're interested in and our team will get back to you.",
+  privacy:
+    "We use your details only to respond to your enquiry, in line with Malaysia's Personal Data Protection Act 2010. Read our",
+  privacyHref: "/acestar-privacy-policies/",
+  success: "Thank you. Our training team has received your enquiry and will be in touch shortly.",
+  /** Options besides the certifications and upcoming sessions. */
+  general: [
+    { key: "corporate-training", label: "Corporate training for my team" },
+    { key: "hrd-corp", label: "HRD Corp claimable training" },
+    { key: "testing-centre", label: "Becoming a Certiport testing centre" },
+    { key: "other", label: "Something else" },
+  ],
 };
 
 /** Four steps (hidden on the page for now). */

@@ -12,6 +12,7 @@ import { logoPng } from "./logo";
  *     (or TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN)
  *   FORMS_EMAIL_FROM   Address on a sender domain verified in Twilio, e.g. "Acestar Website <website@acestar.my>"
  *   FORMS_EMAIL_TO     Where submissions go (default icare@acestar.my). Comma-separate for several.
+ *   FORMS_TRAINING_EMAIL_TO  Optional: where Training & Certification enquiries go instead (the training sales contact).
  *
  * Twilio does not allow a Reply-To header, so each template carries a "Reply to <visitor>" button instead.
  * The whole request must stay under 5 MB (attachments are base64), hence MAX_CV_BYTES in lib/forms.
@@ -24,6 +25,8 @@ export type Mail = {
   text: string;
   html: string;
   attachments?: Attachment[];
+  /** Overrides FORMS_EMAIL_TO for this email (comma-separated). Empty or undefined = the default. */
+  to?: string;
 };
 
 type Address = { email: string; name?: string };
@@ -50,7 +53,7 @@ export async function sendMail(mail: Mail) {
   if (!auth || !fromValue) throw new Error("Email is not configured.");
 
   const from = parseAddress(fromValue);
-  const to = (process.env.FORMS_EMAIL_TO || "icare@acestar.my")
+  const to = (mail.to || process.env.FORMS_EMAIL_TO || "icare@acestar.my")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean)

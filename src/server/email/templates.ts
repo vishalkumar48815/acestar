@@ -176,3 +176,30 @@ export function enquiryEmail(d: {
     }),
   };
 }
+
+export function trainingEmail(d: {
+  interest: string;
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  message: string;
+}) {
+  return {
+    subject: `Training enquiry: ${d.interest} (${d.company})`,
+    ...render({
+      form: "Training enquiry form",
+      heading: `${d.company} is interested in ${d.interest}`,
+      intro: `${d.name} sent an enquiry from the Training & Certification page.`,
+      rows: [
+        ["Training / certification", d.interest],
+        ["Name", d.name],
+        ["Company / institution", d.company],
+        ["Work email", d.email],
+        ["Contact number", d.phone],
+      ],
+      note: { label: "Message", value: d.message },
+      reply: { email: d.email, name: d.name, subject: `Your ${d.interest} enquiry` },
+    }),
+  };
+}

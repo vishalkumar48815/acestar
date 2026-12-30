@@ -1,10 +1,12 @@
 import "server-only";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, gte, or, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import type { Album, BlogPost, MediaImage, PressItem } from "@/content/newsroom";
 import blogJson from "@/data/blog.json";
 import galleryJson from "@/data/gallery.json";
 import newsJson from "@/data/news.json";
+import trainingJson from "@/data/training.json";
+import type { TrainingSession } from "@/content/solutions/training";
 import { getDb, hasDatabase, schema } from "@/server/db";
 
 /**
@@ -19,9 +21,9 @@ import { getDb, hasDatabase, schema } from "@/server/db";
  * builds and runs before a database exists.
  */
 
-export const contentTags = { press: "press", blog: "blog", gallery: "gallery" } as const;
+export const contentTags = { press: "press", blog: "blog", gallery: "gallery", training: "training" } as const;
 
-const { pressItems, blogPosts, albums, galleryPhotos } = schema;
+const { pressItems, blogPosts, albums, galleryPhotos, trainingSessions } = schema;
 const published = "published" as const;
 
 const toImage = (a: { url: string; width: number; height: number } | null | undefined): MediaImage | undefined =>
@@ -167,4 +169,58 @@ export async function getAlbums(): Promise<Album[]> {
 export async function getMediaRoutes() {
   const posts = await getBlogPosts();
   return ["/news", "/blogs/", "/gallery", ...posts.map((p) => `/blog/${p.slug}`)];
+}
+
+/* ---------------------------------------------------------------- training */
+
+/** Today in Malaysia as "yyyy-mm-dd". */
+const todayMyt = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur" }).format(new Date());
+
+/**
+ * Upcoming Training cards: published sessions whose last day hasn't passed, soonest first.
+ * The sample sessions in src/data/training.json are shown only in development without a
+ * database (or before `npm run db:migrate` has created the table), never in production.
+ */
+export async function getUpcomingTraining(): Promise<TrainingSession[]> {
+  "use cache";
+  cacheTag(contentTags.training);
+  cacheLife("hours");
+  const today = todayMyt();
+
+  const fallback = () =>
+    process.env.NODE_ENV === "production"
+      ? []
+      : (trainingJson.sessions as TrainingSession[])
+          .filter((s) => (s.endsOn ?? s.startsOn) >= today)
+          .sort((a, b) => a.startsOn.localeCompare(b.startsOn));
+  if (!hasDatabase) return fallback();
+
+  try {
+    const rows = await getDb()
+      .select({
+        id: trainingSessions.id,
+        title: trainingSessions.title,
+        startsOn: trainingSessions.startsOn,
+        endsOn: trainingSessions.endsOn,
+        schedule: trainingSessions.schedule,
+        location: trainingSessions.location,
+        description: trainingSessions.description,
+        hrdClaimable: trainingSessions.hrdClaimable,
+        ctaLabel: trainingSessions.ctaLabel,
+      })
+      .from(trainingSessions)
+      .where(
+        and(
+          eq(trainingSessions.status, published),
+          or(gte(trainingSessions.startsOn, today), gte(trainingSessions.endsOn, today)),
+        ),
+      )
+      .orderBy(asc(trainingSessions.startsOn), asc(sql`lower(${trainingSessions.title})`));
+    return rows;
+  } catch (error) {
+    // Most likely the training_sessions table doesn't exist yet: run `npm run db:migrate`.
+    console.error("[content] getUpcomingTraining", error);
+    return fallback();
+  }
 }

@@ -11,6 +11,7 @@ export const formEndpoints = {
   contact: "/api/forms/contact/",
   careers: "/api/forms/careers/",
   enquiry: "/api/forms/enquiry/",
+  training: "/api/forms/training/",
 };
 
 /** CV upload limit: under Vercel's 4.5 MB request limit and Twilio's 5 MB attachment limit. */

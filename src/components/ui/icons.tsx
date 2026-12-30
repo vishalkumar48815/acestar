@@ -380,3 +380,9 @@ export const RefreshCw = createIcon([
   ["path", { d: "M21 12a9 9 0 0 1-15 6.7L3 16" }],
   ["path", { d: "M3 21v-5h5" }],
 ]);
+export const Calendar = createIcon([
+  ["path", { d: "M8 2v4" }],
+  ["path", { d: "M16 2v4" }],
+  ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2" }],
+  ["path", { d: "M3 10h18" }],
+]);
