@@ -39,3 +39,14 @@ export function edgePlate(src: string, fit: "cover" | "contain"): CSSProperties 
     backgroundRepeat: "no-repeat",
   };
 }
+
+/*
+ * Soft brand shade on the left of a hero, so wide screens carry a little colour on both sides
+ * (the artwork and its colours sit on the right). Deliberately much lighter than the right side.
+ * Sizes are % of the hero, so it grows with the screen.
+ */
+export const leftShade: CSSProperties = {
+  background:
+    "radial-gradient(48% 70% at 0% 32%, color-mix(in oklab, var(--accent-from) 12%, transparent), transparent 72%)," +
+    "radial-gradient(38% 55% at 6% 92%, color-mix(in oklab, var(--accent-to) 9%, transparent), transparent 70%)",
+};

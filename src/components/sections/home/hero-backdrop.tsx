@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NeuralField } from "@/components/motion/neural-field";
-import { ambientFrame, ambientImage } from "@/components/solutions/ambient";
+import { ambientFrame, ambientImage, leftShade } from "@/components/solutions/ambient";
 import { cn } from "@/lib/utils";
 
 type Variant = { layout: "desk" | "mob"; theme: "light" | "dark" };
@@ -160,6 +160,8 @@ export function HeroBackdrop() {
       </div>
       {/* Network lines across the full screen width: faint at the far left, clear of the headline,
           strongest on the right around the artwork. */}
+      {/* A little colour on the left as well, so the hero reads as full width on large screens */}
+      <div className="absolute inset-0" style={leftShade} />
       <NeuralField className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_bottom,#000_0%,#000_26%,transparent_42%)] lg:[mask-image:linear-gradient(to_right,rgb(0_0_0/0.55)_0%,transparent_14%,transparent_30%,#000_60%)]" />
     </div>
   );

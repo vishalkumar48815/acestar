@@ -21,7 +21,7 @@ import {
 import { apply, careersHero, internship, jobs, nextChapter, roleSummaries, whyJoin } from "@/content/pages/careers";
 import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
-import { edgePlate, plateFade } from "@/components/solutions/ambient";
+import { edgePlate, leftShade, plateFade } from "@/components/solutions/ambient";
 
 export const metadata: Metadata = pageMeta({ title: "Career - Acestar", path: "/career/" });
 
@@ -82,6 +82,9 @@ export default function CareersPage() {
             />
           </div>
         </div>
+
+        {/* A little colour on the left as well, so the hero reads as full width on large screens */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={leftShade} />
 
         <div className="container-page pt-32 pb-10 lg:flex lg:min-h-[44rem] lg:items-end lg:pt-28 lg:pb-16">
           <div className="max-w-[40rem] lg:max-w-[46%]" style={{ animation: "fade-up 0.9s var(--ease-out) both" }}>

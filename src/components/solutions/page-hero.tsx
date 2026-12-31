@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { edgePlate, plateFade } from "@/components/solutions/ambient";
+import { edgePlate, leftShade, plateFade } from "@/components/solutions/ambient";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowRight, ChevronRight } from "@/components/ui/icons";
 import type { PageHero as Hero } from "@/content/solutions/types";
@@ -123,6 +123,8 @@ export function PageHero({ hero, visual }: { hero: Hero; visual?: ReactNode }) {
         </div>
         </>
       ) : null}
+      {/* A little colour on the left as well, so the hero reads as full width on large screens */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={leftShade} />
       <div
         className={cn(
           "container-page grid items-center gap-10 lg:pt-36",
