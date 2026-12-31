@@ -27,6 +27,8 @@ export default async function GalleryPage() {
           image: { src: "/images/media/gallery-hero-cards.webp", width: 2880, height: 1100, alt: "" },
           imageDark: { src: "/images/media/gallery-hero-cards-dark.webp", width: 2880, height: 1100, alt: "" },
           imageFit: "backdrop",
+          // No blurred full-width copy: blurring the photo cards only gives a grey smudge.
+          ambient: false,
           // The art box is a fixed height on desktop, so the cards keep the same size at every width;
           // scale them down on narrower desktops so they stay clear of the headline.
           imageClass:

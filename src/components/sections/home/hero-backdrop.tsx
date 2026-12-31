@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NeuralField } from "@/components/motion/neural-field";
+import { ambientFrame, ambientImage } from "@/components/solutions/ambient";
 import { cn } from "@/lib/utils";
 
 type Variant = { layout: "desk" | "mob"; theme: "light" | "dark" };
@@ -114,6 +115,10 @@ export function HeroBackdrop() {
     >
       {/* Full-width colour wash; the artwork itself stops growing at 90rem and fades into it. */}
       <div className="art-wash hero-wash" />
+      {/* Wide screens: a soft, blurred copy of the artwork across the full width, so its colours reach both edges */}
+      <div className="absolute inset-0 hidden overflow-hidden min-[90rem]:block" style={ambientFrame}>
+        <div className="hero-art absolute inset-0" style={ambientImage} />
+      </div>
       <div className="art-frame">
         <div
           ref={layerRef}
@@ -152,8 +157,10 @@ export function HeroBackdrop() {
             </video>
           )}
         </div>
-        <NeuralField className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_bottom,#000_0%,#000_26%,transparent_42%)] lg:[mask-image:linear-gradient(to_right,transparent_28%,#000_62%)]" />
       </div>
+      {/* Network lines across the full screen width: faint at the far left, clear of the headline,
+          strongest on the right around the artwork. */}
+      <NeuralField className="absolute inset-0 h-full w-full [mask-image:linear-gradient(to_bottom,#000_0%,#000_26%,transparent_42%)] lg:[mask-image:linear-gradient(to_right,rgb(0_0_0/0.55)_0%,transparent_14%,transparent_30%,#000_60%)]" />
     </div>
   );
 }

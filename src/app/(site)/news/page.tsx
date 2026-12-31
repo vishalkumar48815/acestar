@@ -17,8 +17,8 @@ export default async function NewsPage() {
   return (
     <>
       <div className="relative isolate">
-        {/* Soft wave background behind the whole hero (white keyed out, so it also glows on the dark theme) */}
-        <div aria-hidden="true" className="art-frame -z-10">
+        {/* Soft wave background behind the whole hero, full screen width (white keyed out, so it also glows on the dark theme) */}
+        <div aria-hidden="true" className="art-wash -z-10">
           <div className="absolute inset-0 [mask-image:linear-gradient(180deg,#000_70%,transparent)]">
             <Image
               src="/images/news/news-hero-waves.webp"
@@ -26,7 +26,7 @@ export default async function NewsPage() {
               fill
               priority
               quality={90}
-              sizes="(min-width: 1440px) 1440px, 100vw"
+              sizes="100vw"
               className="object-cover object-[75%_100%] dark:opacity-80"
               style={{ animation: "hero-art-in 1.4s var(--ease-out) both" }}
             />

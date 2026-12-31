@@ -127,8 +127,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const interest = field(data, "interestLabel", 200) || field(data, "interest", 120);
       if (name.length < 2 || company.length < 2 || !interest) return fail(400, "Please fill in all required fields.");
       const mail = trainingEmail({ interest, name, company, email, phone, message: field(data, "message", 5000) });
-      // The designated training sales contact, if set; otherwise the usual inbox.
-      await sendMail({ ...mail, to: process.env.FORMS_TRAINING_EMAIL_TO });
+      // Training & Certification enquiries go to icare@acestar.my (override with FORMS_TRAINING_EMAIL_TO).
+      await sendMail({ ...mail, to: process.env.FORMS_TRAINING_EMAIL_TO || "icare@acestar.my" });
     }
   } catch (error) {
     console.error(`[forms/${kind}]`, error);

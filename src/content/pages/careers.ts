@@ -97,8 +97,9 @@ export const careersHero = {
   lead: "Join a team of passionate people, work on meaningful projects and grow your skills with the latest technology. At Acestar, your ideas matter and your career matters.",
   // Artwork includes the "Great People Greater Together" script and the sticky notes
   image: {
-    // Same image with the white area outside the cyan curve faded out (left side only)
-    src: "/images/pages/careers/careers-hero-curve.webp",
+    // Same image with the white area outside the cyan curve faded out on the left, and soft top,
+    // right and bottom edges (careers-hero-curve.webp is the unfaded version)
+    src: "/images/pages/careers/careers-hero-curve-soft.webp",
     width: 1549,
     height: 1015,
     alt: "A smiling Acestar team member surrounded by colourful sticky notes, with the words Great People Greater Together",

@@ -21,6 +21,7 @@ import {
 import { apply, careersHero, internship, jobs, nextChapter, roleSummaries, whyJoin } from "@/content/pages/careers";
 import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
+import { edgePlate, plateFade } from "@/components/solutions/ambient";
 
 export const metadata: Metadata = pageMeta({ title: "Career - Acestar", path: "/career/" });
 
@@ -53,14 +54,22 @@ export default function CareersPage() {
     <>
       {/* Hero */}
       <section aria-labelledby="careers-title" className="relative isolate overflow-hidden">
-        {/*
-          Hero artwork on the right, shown in full (no fading). In light mode "multiply" turns the
-          photo's white edges into the page colour, so no box edge shows around it. The white area
-          outside the cyan curve on the left is faded out in the image itself.
-        */}
+        {/* Edge plate: the photo's own edge colours spread to the full screen width (same box as the photo) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden lg:block dark:opacity-40"
+          style={plateFade}
+        >
+          <div className="absolute inset-y-0 left-1/2 w-full max-w-[90rem] -translate-x-1/2">
+            <div className="absolute top-[5.5rem] right-0 bottom-0 w-[54%] min-[100rem]:right-20">
+              <div className="absolute -top-full -left-full h-[300%] w-[300%]" style={edgePlate(careersHero.image.src, "contain")} />
+            </div>
+          </div>
+        </div>
         <div aria-hidden="true" className="art-frame -z-10 hidden lg:block">
           <div
             className="absolute top-[5.5rem] right-0 bottom-0 w-[54%] min-[100rem]:right-20"
+            /* The photo's edges are softened in the file itself, so they melt into the edge plate */
             style={{ animation: "hero-art-in 1.2s var(--ease-out) both" }}
           >
             <Image
@@ -69,7 +78,7 @@ export default function CareersPage() {
               fill
               priority
               sizes="(min-width: 1440px) 778px, 54vw"
-              className="object-contain object-right mix-blend-multiply dark:mix-blend-normal"
+              className="object-contain object-right"
             />
           </div>
         </div>

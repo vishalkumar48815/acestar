@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { edgePlate, plateFade } from "@/components/solutions/ambient";
 import { ButtonLink } from "@/components/ui/button";
 import { ArrowRight, ChevronRight } from "@/components/ui/icons";
 import type { PageHero as Hero } from "@/content/solutions/types";
@@ -38,11 +39,35 @@ export function PageHero({ hero, visual }: { hero: Hero; visual?: ReactNode }) {
         className="art-wash hero-wash -z-10"
       />
       {hero.image && fit === "backdrop" ? (
-        /*
+        <>
+        {/*
+          Edge plate: a soft colour field made from the artwork's own top and side edges, spread to
+          the full screen width. The sharp artwork's faded edges melt into colours that match them.
+        */}
+        {hero.ambient === false ? null : (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden opacity-[var(--art-o)] dark:opacity-[calc(var(--art-o)*var(--art-dark))]"
+            style={{ ...plateFade, "--art-o": hero.imageOpacity ?? 1, "--art-dark": hero.imageDark ? 1 : hero.imageScrim ? 0.8 : 0.45 } as CSSProperties}
+          >
+            {/* Same box as the sharp artwork below (without its side fades) */}
+            <div
+              className={cn(
+                "absolute left-1/2 h-[min(80vw,26rem)] w-full max-w-[90rem] -translate-x-1/2 lg:h-auto",
+                hero.imageBelowHeader ? "top-[3.875rem] lg:top-[4.875rem] lg:bottom-0" : "top-0 lg:inset-y-0",
+                hero.imageShiftY && "xl:top-(--art-y) xl:bottom-[calc(var(--art-y)*-1)]",
+              )}
+              style={{ "--art-y": hero.imageShiftY ?? "0%" } as CSSProperties}
+            >
+              <div className="absolute -top-full -left-full h-[300%] w-[300%]" style={edgePlate(hero.image.src, "cover")} />
+            </div>
+          </div>
+        )}
+        {/*
          * Hero artwork from the old site (subject on the right, open space on the left). It stops growing at
          * 90rem and its sides fade into the full-width colour wash above.
          * Phones: shown as a band at the top with the text below it. Desktop: behind the text.
-         */
+         */}
         <div
           aria-hidden="true"
           className={cn(
@@ -96,6 +121,7 @@ export function PageHero({ hero, visual }: { hero: Hero; visual?: ReactNode }) {
             <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,color-mix(in_srgb,var(--bg)_55%,transparent)_0%,color-mix(in_srgb,var(--bg)_20%,transparent)_40%,transparent_60%)] lg:block dark:bg-[linear-gradient(90deg,var(--bg)_5%,color-mix(in_srgb,var(--bg)_50%,transparent)_50%,transparent_75%)]" />
           )}
         </div>
+        </>
       ) : null}
       <div
         className={cn(

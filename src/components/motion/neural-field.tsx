@@ -63,7 +63,7 @@ export function NeuralField({ className }: { className?: string }) {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       link = w < 640 ? 95 : 140;
-      const count = Math.min(72, Math.max(16, Math.round((w * h) / 21000)));
+      const count = Math.min(110, Math.max(16, Math.round((w * h) / 21000)));
       nodes = Array.from({ length: count }, () => {
         // Bias towards the right half on wide screens, where the artwork lives.
         const bx = w >= 1024 ? 0.35 + 0.65 * Math.sqrt(Math.random()) : Math.random();

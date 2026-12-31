@@ -42,6 +42,8 @@ export type PageHero = {
   imageShiftY?: string;
   /** Extra classes for the backdrop artwork itself, e.g. to scale it down on narrower desktops. */
   imageClass?: string;
+  /** Backdrop only: false turns off the blurred full-width copy of the artwork on wide screens. */
+  ambient?: boolean;
   /** false hides the breadcrumb trail above the eyebrow. */
   showCrumbs?: boolean;
   crumbs: Crumb[];

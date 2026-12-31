@@ -46,7 +46,7 @@ export default async function TrainingCertificationPage() {
       <TrainingProgrammes content={training} sessions={sessions} upskilling={upskilling} />
       <CertValue content={value} photos={valuePhotos} />
       <BrandsPartners content={brands} />
-      <TrainingEnquiry groups={interestGroups(sessions)} to={site.contact.email.sales} content={enquiry} />
+      <TrainingEnquiry groups={interestGroups(sessions)} to={site.contact.email.support} content={enquiry} />
     </>
   );
 }
