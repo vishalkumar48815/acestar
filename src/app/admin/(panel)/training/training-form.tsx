@@ -10,7 +10,9 @@ export type TrainingFormValues = {
   title: string;
   startsOn: string;
   endsOn: string | null;
+  dateLabel: string;
   schedule: string;
+  category: string;
   location: string;
   description: string;
   hrdClaimable: boolean;
@@ -40,6 +42,14 @@ export function TrainingForm({ values }: { values: TrainingFormValues }) {
               required
               maxLength={160}
             />
+            <TextField
+              name="category"
+              label="Category"
+              defaultValue={values.category}
+              placeholder="Professional Certification Course"
+              maxLength={80}
+              hint="Optional. Small label above the title."
+            />
             <TextAreaField
               name="description"
               label="Short description"
@@ -54,7 +64,7 @@ export function TrainingForm({ values }: { values: TrainingFormValues }) {
                 name="schedule"
                 label="Time or format"
                 defaultValue={values.schedule}
-                placeholder="9am to 5pm · 2 days · Online"
+                placeholder="9am to 5pm · 4 days"
                 maxLength={80}
                 hint="Optional."
               />
@@ -88,6 +98,14 @@ export function TrainingForm({ values }: { values: TrainingFormValues }) {
                 type="date"
                 defaultValue={values.endsOn ?? ""}
                 hint="Only for courses longer than one day. The card disappears after this date."
+              />
+              <TextField
+                name="dateLabel"
+                label="Date text (optional)"
+                defaultValue={values.dateLabel}
+                placeholder="12 & 15 Feb 2027"
+                maxLength={60}
+                hint="Shown instead of the dates above, e.g. for separate days. The dates still decide when the card disappears."
               />
               <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
                 <input

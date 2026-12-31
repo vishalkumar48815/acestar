@@ -15,6 +15,7 @@ import postgres from "postgres";
 import blogJson from "../../src/data/blog.json" with { type: "json" };
 import galleryJson from "../../src/data/gallery.json" with { type: "json" };
 import newsJson from "../../src/data/news.json" with { type: "json" };
+import trainingJson from "../../src/data/training.json" with { type: "json" };
 import * as schema from "../../src/server/db/schema";
 
 for (const file of [".env.local", ".env"]) {
@@ -62,7 +63,10 @@ const mime = (src: string) =>
         ? "image/avif"
         : "image/jpeg";
 
-async function isEmpty(tx: Tx, table: typeof schema.pressItems | typeof schema.blogPosts | typeof schema.albums) {
+async function isEmpty(
+  tx: Tx,
+  table: typeof schema.pressItems | typeof schema.blogPosts | typeof schema.albums | typeof schema.trainingSessions,
+) {
   const [{ n }] = await tx.select({ n: sql<number>`count(*)::int` }).from(table);
   return n === 0;
 }
@@ -168,6 +172,26 @@ async function main() {
       }
       console.log(`✓ Gallery: ${galleryJson.albums.length} albums, ${photoTotal} photos`);
     } else console.log("· Gallery already has data, skipped");
+
+    /* Upcoming Training (only filled when empty; --force does not touch it) */
+    if (await isEmpty(tx, schema.trainingSessions)) {
+      for (const s of trainingJson.sessions) {
+        await tx.insert(schema.trainingSessions).values({
+          title: s.title,
+          category: s.category,
+          startsOn: s.startsOn,
+          endsOn: s.endsOn,
+          dateLabel: s.dateLabel,
+          schedule: s.schedule,
+          location: s.location,
+          description: s.description,
+          hrdClaimable: s.hrdClaimable,
+          ctaLabel: s.ctaLabel,
+          status: "published",
+        });
+      }
+      console.log(`✓ Training: ${trainingJson.sessions.length} upcoming courses`);
+    } else console.log("· Training already has data, skipped");
   });
 }
 

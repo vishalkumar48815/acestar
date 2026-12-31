@@ -9,7 +9,7 @@ export function interestGroups(sessions: TrainingSession[]): InterestGroup[] {
       label: "Upcoming training",
       options: sessions.map((s) => ({
         key: `training-${s.id}`,
-        label: `${s.title} (${formatSessionDates(s.startsOn, s.endsOn)})`,
+        label: `${s.title} (${s.dateLabel || formatSessionDates(s.startsOn, s.endsOn)})`,
       })),
     },
     { label: "Core certifications", options: certifications.core.items.map((c) => ({ key: c.key, label: c.name })) },

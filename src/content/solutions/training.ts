@@ -150,9 +150,35 @@ export const audiences = {
  * one enquiry form. One-line descriptions below are drafts awaiting the client's approval.
  * --------------------------------------------------------------------------------------------- */
 
-type Logo = { src: string; width: number; height: number };
+/** badge: a square certification badge, shown larger than a wide wordmark logo. */
+type Logo = { src: string; width: number; height: number; badge?: boolean };
+
+const badge = (name: string, width = 480, height = 480): Logo => ({
+  src: `/images/pages/training/badges/${name}.webp`,
+  width,
+  height,
+  badge: true,
+});
 
 const L = {
+  /* Official badges supplied by the client (ASSB Website / Badges, Dec 2026) */
+  bGenai: badge("genai-foundations", 423, 480),
+  bItsAi: badge("its-ai", 479, 480),
+  bAi901: badge("ai-901"),
+  bAb900: badge("ab-900"),
+  bAcpFirefly: badge("acp-firefly"),
+  bPmi: badge("pmi"),
+  bMeta: badge("meta", 479, 480),
+  bUcu: badge("ucu", 177, 215),
+  /* Logos supplied by the client (ASSB Website / Logos) */
+  pmi: { src: "/images/pages/training/logos/pmi.webp", width: 429, height: 142 },
+  meta: { src: "/images/pages/training/logos/meta.webp", width: 216, height: 57 },
+  ic3: { src: "/images/pages/training/logos/ic3.webp", width: 263, height: 180 },
+  ciscoWeb: { src: "/images/pages/training/logos/cisco.webp", width: 395, height: 215 },
+  swiftWeb: { src: "/images/pages/training/logos/swift.webp", width: 376, height: 128 },
+  itsWide: { src: "/images/pages/training/logos/its-wide.webp", width: 673, height: 139 },
+  /* Pearson's current (2025) logo, from pearson.com */
+  pearson: { src: "/images/pages/training/logos/pearson.svg", width: 120, height: 24 },
   acpWide: { src: "/images/pages/training/logos/adobe-acp.webp", width: 1000, height: 197 },
   mos: { src: "/images/pages/training/badges/mos.webp", width: 224, height: 49 },
   acu: { src: "/images/pages/training/logos/autodesk-acu.webp", width: 889, height: 264 },
@@ -208,7 +234,7 @@ export const certifications = {
         key: "ucu",
         name: "Unity Certified User (UCU)",
         detail: "An entry-level credential in real-time 3D, game development and interactive design with Unity.",
-        logo: L.unity,
+        logo: L.bUcu,
       },
     ] satisfies Certification[],
   },
@@ -220,31 +246,31 @@ export const certifications = {
         key: "genai-foundations",
         name: "Generative AI Foundations",
         detail: "Core generative AI concepts, effective prompting and responsible use, for any role.",
-        logo: L.genai,
+        logo: L.bGenai,
       },
       {
         key: "its-ai",
         name: "Information Technology Specialist – Artificial Intelligence",
         detail: "Validates foundational knowledge of AI concepts, machine learning and ethical AI.",
-        logo: L.its,
+        logo: L.bItsAi,
       },
       {
         key: "ai-900",
         name: "Microsoft Azure AI Fundamentals (AI-900 / AI-901)",
         detail: "Foundational AI and machine learning concepts, and the Azure AI services built on them.",
-        logo: L.microsoft,
+        logo: L.bAi901,
       },
       {
         key: "ab-900",
         name: "Microsoft 365 Copilot and Agent Administration Fundamentals (AB-900)",
         detail: "Core skills to set up, manage and secure Microsoft 365 Copilot and agents.",
-        logo: L.microsoft,
+        logo: L.bAb900,
       },
       {
         key: "acp-firefly",
         name: "Adobe Certified Professional – AI with Adobe Firefly",
         detail: "Validates creative skills with Adobe Firefly generative AI.",
-        logo: L.acpWide,
+        logo: L.bAcpFirefly,
       },
       {
         key: "ab-730",
@@ -275,7 +301,7 @@ export const morePathways: Certification[] = [
     key: "swift",
     name: "App Development with Swift",
     detail: "Coding and app development skills with Apple's Swift programming language.",
-    logo: L.swift,
+    logo: L.swiftWeb,
   },
   {
     key: "esb",
@@ -287,18 +313,19 @@ export const morePathways: Certification[] = [
     key: "its",
     name: "Information Technology Specialist (ITS)",
     detail: "Entry-level IT credentials in areas such as networking, cybersecurity, databases and Python.",
-    logo: L.its,
+    logo: L.itsWide,
   },
   {
     key: "cisco",
     name: "Cisco Certified Support Technician (CCST)",
     detail: "Entry-level Cisco credentials in networking, cybersecurity and IT support.",
-    logo: L.cisco,
+    logo: L.ciscoWeb,
   },
   {
     key: "ic3",
     name: "IC3 Digital Literacy",
     detail: "Digital literacy covering computing fundamentals, key applications and working online.",
+    logo: L.ic3,
   },
   {
     key: "intuit",
@@ -310,11 +337,13 @@ export const morePathways: Certification[] = [
     key: "pmi",
     name: "Project Management Institute (PMI)",
     detail: "Entry-level project management credentials, including PMI Project Management Ready.",
+    logo: L.bPmi,
   },
   {
     key: "meta",
     name: "Meta",
     detail: "Digital marketing and social media credentials from Meta.",
+    logo: L.bMeta,
   },
 ];
 
@@ -353,7 +382,10 @@ export type TrainingSession = {
   title: string;
   startsOn: string;
   endsOn: string | null;
+  /** Shown instead of the formatted dates when set, e.g. "12 & 15 Feb 2027". */
+  dateLabel: string;
   schedule: string;
+  category: string;
   location: string;
   description: string;
   hrdClaimable: boolean;
@@ -381,31 +413,31 @@ export const training = {
     secondary: { label: "Register Interest", href: "#enquire" },
   },
   photosTitle: "Inside our training sessions",
-  /** Real Acestar sessions from the gallery. Replace with the client's chosen training photos. */
+  /** Real Acestar training sessions supplied by the client (ASSB Website / Pictures, Dec 2026). */
   photos: [
     {
-      src: "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-088.webp",
-      width: 2560,
-      height: 1707,
-      alt: "Students in an Acestar certification class at APU",
+      src: "/images/pages/training/photos/class-laptops.webp",
+      width: 1800,
+      height: 1200,
+      alt: "Participants working on laptops during an Acestar corporate training session",
     },
     {
-      src: "/images/media/gallery/edu-event-2025/edu-event-2025-n04.webp",
-      width: 2560,
-      height: 1707,
-      alt: "Educators working on laptops during an Acestar hands-on workshop",
+      src: "/images/pages/training/photos/computer-lab.webp",
+      width: 1800,
+      height: 1350,
+      alt: "Learners at workstations during an Acestar creative software class",
     },
     {
-      src: "/images/media/gallery/edu-event-2025/edu-event-2025-n05.webp",
-      width: 2560,
-      height: 1707,
-      alt: "Participants practising creative software skills at an Acestar training session",
+      src: "/images/pages/training/photos/learners-laptops.webp",
+      width: 1800,
+      height: 1200,
+      alt: "Participants practising hands-on exercises at an Acestar workshop",
     },
     {
-      src: "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-090.webp",
-      width: 2560,
-      height: 1707,
-      alt: "Class group photo after an Acestar live certification test",
+      src: "/images/pages/training/photos/acp-certificates.webp",
+      width: 1800,
+      height: 1350,
+      alt: "Participants holding their certificates after an Adobe Certified Professional workshop by Acestar",
     },
   ],
 };
@@ -413,22 +445,22 @@ export const training = {
 /** Photos beside "Why Choose Acestar?" (replaces the certificate illustration). */
 export const valuePhotos = [
   {
-    src: "/images/media/gallery/edu-event-2025/edu-event-2025-n03.webp",
-    width: 2560,
-    height: 1707,
-    alt: "Educators at an Acestar hands-on training session",
+    src: "/images/pages/training/photos/trainer-guiding.webp",
+    width: 1800,
+    height: 1200,
+    alt: "An Acestar trainer guiding participants during a hands-on training session",
   },
   {
-    src: "/images/media/gallery/ai-powered-2026/ai-powered-2026-020.webp",
-    width: 2560,
-    height: 1708,
-    alt: "Acestar presentation on globally recognized industry certifications",
+    src: "/images/pages/training/photos/trainers-presenting.webp",
+    width: 1800,
+    height: 1200,
+    alt: "Acestar trainers presenting to a workshop audience",
   },
   {
-    src: "/images/media/gallery/live-test-apu-2026/live-test-apu-2026-089.webp",
-    width: 2560,
-    height: 1707,
-    alt: "Students smiling during an Acestar certification class",
+    src: "/images/pages/training/photos/trainer-session.webp",
+    width: 1800,
+    height: 1200,
+    alt: "A trainer leading a session at an Acestar professional training event",
   },
 ];
 
@@ -445,18 +477,18 @@ export const brands = {
     { name: "Microsoft", logo: L.microsoft },
     { name: "Autodesk", logo: L.acu },
     { name: "Unity", logo: L.unity },
-    { name: "Cisco", logo: L.cisco },
-    { name: "App Development with Swift", logo: L.swift },
-    { name: "Information Technology Specialist", logo: L.its },
-    { name: "Pearson" },
-    { name: "Project Management Institute (PMI)" },
-    { name: "Meta" },
+    { name: "Cisco", logo: L.ciscoWeb },
+    { name: "App Development with Swift", logo: L.swiftWeb },
+    { name: "Information Technology Specialist", logo: L.itsWide },
+    { name: "Pearson", logo: L.pearson },
+    { name: "Project Management Institute (PMI)", logo: L.pmi },
+    { name: "Meta", logo: L.meta },
     { name: "Certiport", logo: L.certiport },
   ] satisfies Brand[],
   additionalTitle: "Also available",
   additional: [
     { name: "Intuit", logo: L.intuit },
-    { name: "IC3 Digital Literacy" },
+    { name: "IC3 Digital Literacy", logo: L.ic3 },
     { name: "Entrepreneurship and Small Business (ESB)", logo: L.esb },
   ] satisfies Brand[],
   ai: {

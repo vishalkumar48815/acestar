@@ -130,7 +130,13 @@ function LogoPlate({ logo, name, className }: { logo?: Certification["logo"]; na
           width={logo.width}
           height={logo.height}
           sizes="200px"
-          className="max-h-[62%] w-auto max-w-[min(100%,11rem)] object-contain"
+          className={cn(
+            "w-auto object-contain",
+            /* Fixed heights: a % height does not resolve inside the plate */
+            logo.badge
+              ? "h-[3.25rem] max-w-full sm:h-[5.25rem]"
+              : "max-h-[2.25rem] max-w-[min(85%,10rem)] sm:max-h-[2.75rem]",
+          )}
         />
       ) : (
         <span className="px-1 text-center font-display text-[0.9375rem] leading-tight font-bold tracking-[-0.01em] text-[#30364b]">
@@ -314,9 +320,12 @@ function SessionCard({ s, i }: { s: TrainingSession; i: number }) {
               <ShieldCheck aria-hidden="true" className="size-3.5" /> HRD Corp Claimable*
             </span>
           ) : null}
+          {s.category ? (
+            <p className="mb-1 text-[0.6875rem] font-bold tracking-[0.12em] text-eyebrow-ink uppercase">{s.category}</p>
+          ) : null}
           <h4 className="text-[1.0625rem] leading-snug font-bold text-balance text-ink">{s.title}</h4>
           <p className="mt-1 text-[0.8125rem] font-semibold text-fg-muted">
-            {formatSessionDates(s.startsOn, s.endsOn)}
+            {s.dateLabel || formatSessionDates(s.startsOn, s.endsOn)}
           </p>
         </div>
       </div>
@@ -473,12 +482,17 @@ export function TrainingProgrammes({
 
 /* ---------- 03 · Certification brands & partners ---------- */
 
-const brandTile = "w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] xl:w-[calc((100%-5rem)/6)]";
+const brandTile =
+  "w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] xl:w-[calc((100%-5rem)/6)]";
 
 function BrandTile({ b, i }: { b: Brand; i: number }) {
   return (
     <li data-reveal suppressHydrationWarning style={delay(i)} className={cn(card, brandTile, "flex flex-col p-2.5")}>
-      <LogoPlate logo={b.logo} name={b.name} className={b.logo ? "h-[4.5rem] sm:h-20" : "min-h-[4.5rem] flex-1 sm:min-h-20"} />
+      <LogoPlate
+        logo={b.logo}
+        name={b.name}
+        className={b.logo ? "h-[4.5rem] sm:h-20" : "min-h-[4.5rem] flex-1 sm:min-h-20"}
+      />
       {b.logo ? (
         <span className="px-1 pt-2 pb-0.5 text-center text-[0.75rem] leading-tight font-semibold text-fg-muted">
           {b.name}

@@ -180,8 +180,12 @@ export const trainingSessions = pgTable(
     startsOn: date({ mode: "string" }).notNull(),
     /** Last day of a multi-day course; null for one-day sessions. */
     endsOn: date({ mode: "string" }),
-    /** Optional time or format shown next to the date, e.g. "9am to 5pm" or "Online". */
+    /** Optional text shown instead of the formatted dates, e.g. "12 & 15 Feb 2027". */
+    dateLabel: text().notNull().default(""),
+    /** Optional time or format shown next to the date, e.g. "9am to 5pm" or "4 days". */
     schedule: text().notNull().default(""),
+    /** Optional label above the title, e.g. "Professional Certification Course". */
+    category: text().notNull().default(""),
     location: text().notNull().default(""),
     description: text().notNull().default(""),
     /** Shows the "HRD Corp Claimable" label. Only tick for courses confirmed as eligible. */

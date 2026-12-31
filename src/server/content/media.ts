@@ -179,8 +179,8 @@ const todayMyt = () =>
 
 /**
  * Upcoming Training cards: published sessions whose last day hasn't passed, soonest first.
- * The sample sessions in src/data/training.json are shown only in development without a
- * database (or before `npm run db:migrate` has created the table), never in production.
+ * Without a database (or before `npm run db:migrate` has created the table) the client's courses
+ * in src/data/training.json are shown instead.
  */
 export async function getUpcomingTraining(): Promise<TrainingSession[]> {
   "use cache";
@@ -189,11 +189,9 @@ export async function getUpcomingTraining(): Promise<TrainingSession[]> {
   const today = todayMyt();
 
   const fallback = () =>
-    process.env.NODE_ENV === "production"
-      ? []
-      : (trainingJson.sessions as TrainingSession[])
-          .filter((s) => (s.endsOn ?? s.startsOn) >= today)
-          .sort((a, b) => a.startsOn.localeCompare(b.startsOn));
+    (trainingJson.sessions as TrainingSession[])
+      .filter((s) => (s.endsOn ?? s.startsOn) >= today)
+      .sort((a, b) => a.startsOn.localeCompare(b.startsOn));
   if (!hasDatabase) return fallback();
 
   try {
@@ -203,7 +201,9 @@ export async function getUpcomingTraining(): Promise<TrainingSession[]> {
         title: trainingSessions.title,
         startsOn: trainingSessions.startsOn,
         endsOn: trainingSessions.endsOn,
+        dateLabel: trainingSessions.dateLabel,
         schedule: trainingSessions.schedule,
+        category: trainingSessions.category,
         location: trainingSessions.location,
         description: trainingSessions.description,
         hrdClaimable: trainingSessions.hrdClaimable,

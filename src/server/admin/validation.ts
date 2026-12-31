@@ -81,7 +81,9 @@ export const trainingSchema = z
       .trim()
       .transform((v) => v || null)
       .pipe(isoDate.nullable()),
+    dateLabel: optionalText(60),
     schedule: optionalText(80),
+    category: optionalText(80),
     location: optionalText(120),
     description: trimmed(400, "Short description").transform(lf),
     hrdClaimable: checkbox,
